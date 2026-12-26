@@ -1,0 +1,277 @@
+/* Separate stacking contexts keep scenery behind links, including during scroll. */
+.tet-home main > section:where(:not(#home)) {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  scroll-margin-top: 6rem;
+}
+
+.tet-home main > section:where(:not(#home))::before,
+.tet-home main > section:where(:not(#home))::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  background: center / contain no-repeat;
+  --dx: 0px;
+  --dy: 35px;
+  --swing: 0deg;
+}
+
+/* Birds fly above the clouds between the hero and the photo album. */
+.tet-home #gallery::before,
+.tet-home #careers::after,
+.tet-home #contact::after {
+  background-image: url("/tet/swallows.webp");
+  width: clamp(72px, 10vw, 155px);
+  aspect-ratio: 350 / 213;
+  left: 9%;
+  top: 4rem;
+  --dx: -6vw;
+  --dy: 60px;
+  --swing: 9deg;
+}
+
+.tet-home #gallery::after,
+.tet-home #values::after,
+.tet-home #designs::after,
+.tet-home #insights::before {
+  background-image: url("/tet/cloud.webp");
+  width: clamp(125px, 21vw, 400px);
+  aspect-ratio: 660 / 125;
+  top: 6rem;
+  right: -3%;
+  --dx: 7vw;
+  --dy: -48px;
+}
+
+/* A bank of mountains below the panels, with gilded clouds passing above. */
+.tet-home #offers {
+  padding-block: clamp(4rem, 7vw, 8rem);
+  background: linear-gradient(160deg, var(--surface), var(--soft) 70%);
+}
+
+.tet-home #offers::before {
+  inset: auto auto -3rem -6vw;
+  width: 72%;
+  aspect-ratio: 2;
+  background: url("/tet/river.webp") left bottom / contain no-repeat;
+  mask-image: linear-gradient(to right, black 40%, transparent 86%);
+  opacity: .72;
+  --dx: -5vw;
+  --dy: 44px;
+}
+
+.tet-home #offers::after,
+.tet-home #philosophy::before {
+  top: 6%;
+  left: -5%;
+  width: min(36vw, 540px);
+  aspect-ratio: 660 / 125;
+  background-image: url("/tet/cloud.webp");
+  --dx: 9vw;
+  --dy: -32px;
+}
+
+.tet-home #values::before,
+.tet-home #careers::before {
+  width: min(24vw, 380px);
+  aspect-ratio: 2;
+  left: -4%;
+  top: 2rem;
+  background-image: url("/tet/peach.webp");
+  transform-origin: left center;
+  --swing: 10deg;
+  --dy: 44px;
+}
+
+.tet-home #philosophy {
+  background: linear-gradient(var(--surface), var(--bg) 65%, var(--soft));
+}
+
+.tet-home #philosophy::before {
+  left: auto;
+  right: -6%;
+  width: min(26vw, 400px);
+  --dx: -6vw;
+}
+
+.tet-home #philosophy::after {
+  inset: auto 0 -8%;
+  height: 74%;
+  background: url("/tet/river.webp") center bottom / 100% auto no-repeat;
+  opacity: .26;
+  --dy: -50px;
+}
+
+.tet-home #designs::before {
+  left: 8%;
+  top: -28px;
+  width: clamp(78px, 11vw, 164px);
+  aspect-ratio: 2 / 3;
+  background-image: url("/tet/lanterns.webp");
+  transform-origin: center top;
+  --swing: -9deg;
+  --dy: 18px;
+}
+
+.tet-home #careers::before {
+  left: auto;
+  right: -4%;
+  scale: -1 1;
+  transform-origin: center;
+}
+
+.tet-home #insights::before {
+  left: -5%;
+  right: auto;
+  --dx: -5vw;
+}
+
+.tet-home #insights::after {
+  top: 3.5rem;
+  right: 7%;
+  width: min(14vw, 210px);
+  aspect-ratio: 440 / 225;
+  background-image: url("/tet/fan.webp");
+  transform-origin: 50% 95%;
+  rotate: 12deg;
+  --swing: 22deg;
+}
+
+/* Keep the landscape under the map and continue it into the footer wave. */
+.tet-home #contact {
+  --river-height: clamp(220px, 33vw, 660px);
+  padding-bottom: calc(var(--river-height) * .72 + 3rem);
+  background: linear-gradient(var(--surface) 48%, var(--soft));
+}
+
+.tet-home #contact::before {
+  inset: auto -3% 0;
+  height: var(--river-height);
+  background: url("/tet/river.webp") center bottom / cover no-repeat;
+  --dx: 2.5vw;
+  --dy: 0px;
+}
+
+.tet-home #contact::after {
+  top: auto;
+  bottom: calc(var(--river-height) * .78);
+  left: 20%;
+  --dx: -10vw;
+  --dy: 80px;
+}
+
+.tet-home > footer {
+  padding-top: 2.5rem;
+}
+
+.tet-home > footer > svg {
+  top: -1.5rem;
+  height: 3rem;
+}
+
+@media (min-width: 768px) {
+  .tet-home :is(#gallery, #values, #designs, #careers, #insights) .reveal > header {
+    max-width: min(48rem, 53vw);
+  }
+}
+
+@media (max-width: 767px) {
+  .tet-home :is(#gallery, #values, #designs, #careers, #insights) {
+    padding-top: clamp(4.75rem, 14vw, 7rem);
+  }
+
+  .tet-home :is(#gallery, #values, #designs, #careers, #insights)::before,
+  .tet-home :is(#gallery, #values, #designs, #careers, #insights)::after {
+    top: 1rem;
+    --dy: 14px;
+    --dx: 7vw;
+  }
+
+  .tet-home #designs::before { top: -6px; left: 4%; width: 54px; --dy: 5px; }
+  .tet-home #insights::after { width: clamp(72px, 17vw, 110px); right: 10%; }
+  .tet-home #careers::before, .tet-home #values::before { --dx: 0px; --dy: 6px; }
+  .tet-home #gallery::after, .tet-home #designs::after, .tet-home #values::after { top: 2rem; }
+  .tet-home #offers::before { width: 135%; bottom: -1rem; opacity: .35; --dy: 14px; }
+  .tet-home #offers::after, .tet-home #philosophy::before { top: 1rem; width: 48%; --dy: 12px; }
+  .tet-home #philosophy::after { background-size: auto 55%; }
+  .tet-home #contact::before { background-position: 50% bottom; }
+  .tet-home #contact::after { bottom: calc(var(--river-height) * .52); --dy: 22px; }
+}
+
+.tet-home :is(#careers, #designs, #values, #insights, #philosophy) .depth-grid {
+  --reveal-offset: 0px;
+}
+
+/* Keep hover feedback inside the card and align blog links across each row. */
+.tet-home #values .depth-grid article,
+.tet-home #insights .depth-grid .light-trace {
+  translate: none;
+}
+
+.tet-home #insights .depth-grid .reveal > a,
+.tet-home #insights .depth-grid .light-trace {
+  height: 100%;
+}
+
+.tet-home #insights .depth-grid .light-trace {
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.tet-home #insights .light-trace > div:last-child {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.tet-home #insights .light-trace > div:last-child > span:last-child {
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .tet-home main > section:where(:not(#home))::before,
+    .tet-home main > section:where(:not(#home))::after {
+      animation: scenery-drift linear both;
+      animation-timeline: view();
+      animation-range: cover 10% cover 100%;
+    }
+
+    /* Keep rows aligned unless a section explicitly reverses a column. */
+    .tet-home .depth-grid {
+      view-timeline-name: --grid;
+      --step: 12px;
+    }
+
+    .tet-home .depth-grid > .reveal {
+      --depth: var(--step);
+      animation: reveal linear both, column-glide linear both;
+      animation-timeline: view(), --grid;
+      animation-range: entry 0% cover 110px, cover 10% cover 90%;
+    }
+
+    .tet-home #offers .depth-grid > .reveal:nth-child(even) {
+      --depth: calc(-1 * var(--step));
+    }
+
+    @media (min-width: 768px) {
+      .tet-home .depth-grid { --step: 28px; }
+      .tet-home #offers .depth-grid { --step: 14px; }
+    }
+
+    .tet-home .depth-grid > .reveal:focus-within { animation-name: none, column-glide; }
+  }
+}
+
+@keyframes scenery-drift {
+  from { transform: translate3d(var(--dx), var(--dy), 0) rotate(var(--swing)); }
+  to { transform: translate3d(calc(-1 * var(--dx)), calc(-1 * var(--dy)), 0) rotate(calc(-1 * var(--swing))); }
+}
+
+@keyframes column-glide {
+  from { translate: 0 var(--depth); }
+  to { translate: 0 calc(-1 * var(--depth)); }
+}

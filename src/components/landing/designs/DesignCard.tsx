@@ -93,7 +93,7 @@ export function DesignCard({ item, variant, locale, priority = false }: DesignCa
 
   if (!href) {
     return (
-      <div className="group relative block h-full overflow-hidden rounded-3xl border-2 border-[color:var(--brand)] bg-[color:var(--soft)] shadow-[0_16px_36px_rgba(25,12,52,0.16)] transition duration-300 hover:-translate-y-1 hover:border-[color:var(--brand-light)] hover:shadow-[0_24px_50px_rgba(25,12,52,0.22)]">
+      <div className="group relative block h-full overflow-hidden rounded-3xl border-2 border-[color:var(--brand)] bg-[color:var(--soft)] shadow-[0_16px_36px_rgba(25,12,52,0.16)] transition duration-300 hover:border-[color:var(--brand-light)] hover:shadow-[0_24px_50px_rgba(25,12,52,0.22)]">
         {content}
       </div>
     );
@@ -104,7 +104,7 @@ export function DesignCard({ item, variant, locale, priority = false }: DesignCa
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="group relative block h-full overflow-hidden rounded-3xl border-2 border-[color:var(--brand)] bg-[color:var(--soft)] shadow-[0_16px_36px_rgba(25,12,52,0.16)] transition duration-300 hover:-translate-y-1 hover:border-[color:var(--brand-light)] hover:shadow-[0_24px_50px_rgba(25,12,52,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--brand-light)] focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--soft)]"
+      className="light-trace group relative block h-full overflow-hidden rounded-3xl border-2 border-[color:var(--brand)] bg-[color:var(--soft)] shadow-[0_16px_36px_rgba(25,12,52,0.16)] transition duration-300 hover:border-[color:var(--brand-light)] hover:shadow-[0_24px_50px_rgba(25,12,52,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--brand-light)] focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--soft)]"
       aria-label={`${text.designs.viewProject}: ${accessibleTitle}`}
     >
       {content}

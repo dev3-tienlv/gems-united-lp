@@ -14,7 +14,7 @@ export function Reveal({
   as: Tag = "div",
 }: RevealProps) {
   const style: CSSProperties | undefined =
-    delay > 0 ? { animationDelay: `${Math.round(delay * 1000)}ms` } : undefined;
+    delay > 0 ? ({ "--reveal-delay": `${Math.round(delay * 1000)}ms` } as CSSProperties) : undefined;
   const cls = ["reveal", className].filter(Boolean).join(" ");
   return (
     <Tag className={cls} style={style}>

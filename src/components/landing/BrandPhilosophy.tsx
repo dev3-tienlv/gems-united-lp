@@ -24,7 +24,7 @@ export function BrandPhilosophy({ locale }: BrandPhilosophyProps) {
           </header>
         </Reveal>
 
-        <div className="mx-auto mt-9 grid gap-4 md:grid-cols-2 md:gap-5">
+        <div className="depth-grid mx-auto mt-9 grid gap-4 md:grid-cols-2 md:gap-5">
           <Reveal delay={0.05}>
             <article className="flex h-full flex-col rounded-2xl border border-[color:var(--brand)]/20 bg-[color-mix(in_oklab,var(--surface)_88%,transparent)] p-5 shadow-[0_16px_36px_rgba(149,42,24,0.08)] backdrop-blur-sm md:p-6">
               <h3 className="font-display text-lg font-extrabold tracking-wide text-[color:var(--brand-strong)] md:text-xl">
@@ -47,34 +47,33 @@ export function BrandPhilosophy({ locale }: BrandPhilosophyProps) {
               <p className="mt-3 flex-1 text-sm leading-6 text-[color:var(--fg)]">{text.unitedBody}</p>
             </article>
           </Reveal>
-        </div>
-
-        <Reveal delay={0.12}>
-          <div className="mt-5 w-full rounded-2xl border border-[color:var(--brand)]/18 bg-[color-mix(in_oklab,var(--surface)_92%,transparent)] px-5 py-7 shadow-[0_18px_40px_rgba(149,42,24,0.09)] backdrop-blur-sm md:px-8 md:py-8">
-            <p
-              className="mx-auto block text-center font-display text-5xl font-black leading-none text-[color:var(--brand-light)] md:text-6xl"
-              aria-hidden="true"
-            >
-              “
-            </p>
-            <blockquote className="mx-auto mt-3 max-w-none text-center font-display text-base font-semibold leading-snug text-[color:var(--ink)] md:text-lg md:leading-relaxed md:max-w-4xl">
-              {text.quote}
-            </blockquote>
-            <div className="mx-auto mt-6 flex max-w-md items-center justify-center gap-4">
-              <span
-                className="h-px w-full max-w-[120px] flex-1 bg-gradient-to-r from-transparent via-[color:var(--brand-light)] to-[color:var(--brand-light)]/70"
+          <Reveal delay={0.12} className="col-span-full">
+            <div className="w-full rounded-2xl border border-[color:var(--brand)]/18 bg-[color-mix(in_oklab,var(--surface)_92%,transparent)] px-5 py-7 shadow-[0_18px_40px_rgba(149,42,24,0.09)] backdrop-blur-sm md:px-8 md:py-8">
+              <p
+                className="mx-auto block text-center font-display text-5xl font-black leading-none text-[color:var(--brand-light)] md:text-6xl"
                 aria-hidden="true"
-              />
-              <span className="shrink-0 text-[11px] font-bold uppercase tracking-[0.22em] text-[color:var(--muted)]">
-                {text.commitment}
-              </span>
-              <span
-                className="h-px w-full max-w-[120px] flex-1 bg-gradient-to-l from-transparent via-[color:var(--brand-light)] to-[color:var(--brand-light)]/70"
-                aria-hidden="true"
-              />
+              >
+                “
+              </p>
+              <blockquote className="mx-auto mt-3 max-w-none text-center font-display text-base font-semibold leading-snug text-[color:var(--ink)] md:text-lg md:leading-relaxed md:max-w-4xl">
+                {text.quote}
+              </blockquote>
+              <div className="mx-auto mt-6 flex max-w-md items-center justify-center gap-4">
+                <span
+                  className="h-px w-full max-w-[120px] flex-1 bg-gradient-to-r from-transparent via-[color:var(--brand-light)] to-[color:var(--brand-light)]/70"
+                  aria-hidden="true"
+                />
+                <span className="shrink-0 text-[11px] font-bold uppercase tracking-[0.22em] text-[color:var(--muted)]">
+                  {text.commitment}
+                </span>
+                <span
+                  className="h-px w-full max-w-[120px] flex-1 bg-gradient-to-l from-transparent via-[color:var(--brand-light)] to-[color:var(--brand-light)]/70"
+                  aria-hidden="true"
+                />
+              </div>
             </div>
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
       </div>
     </section>
   );

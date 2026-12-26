@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { Locale } from "@/i18n/types";
 import { withWixImageDelivery } from "@/lib/wix-media";
 import type { CompanyImageItem } from "@/types/landing";
@@ -12,6 +12,8 @@ export interface CompanyGallerySliderLabels {
   nextSlide: string;
   goToSlide: string;
   badge: string;
+  pauseAutoplay: string;
+  playAutoplay: string;
 }
 
 interface CompanyGallerySliderProps {
@@ -20,24 +22,8 @@ interface CompanyGallerySliderProps {
   labels: CompanyGallerySliderLabels;
 }
 
-interface ScrollParallax {
-  imageTranslateY: number;
-  glowTranslateY: number;
-  frameTranslateY: number;
-}
-
-interface PointerParallax {
-  x: number;
-  y: number;
-}
-
 const SWIPE_THRESHOLD = 48;
 const AUTOPLAY_MS = 6000;
-const DEFAULT_SCROLL_PARALLAX: ScrollParallax = {
-  imageTranslateY: 0,
-  glowTranslateY: 0,
-  frameTranslateY: 0,
-};
 
 function getDefaultSlideIndex(count: number): number {
   if (count <= 0) return 0;
@@ -63,72 +49,6 @@ function getThumbImageUrl(url: string | undefined): string | undefined {
   });
 }
 
-function useScrollParallax(
-  ref: React.RefObject<HTMLElement | null>,
-  disabled: boolean,
-): ScrollParallax {
-  const [parallax, setParallax] = useState<ScrollParallax>(DEFAULT_SCROLL_PARALLAX);
-
-  useEffect(() => {
-    if (disabled) return;
-    if (window.matchMedia("(max-width: 767px)").matches) return;
-
-    const update = () => {
-      const el = ref.current;
-      if (!el) return;
-
-      const rect = el.getBoundingClientRect();
-      const viewportHeight = window.innerHeight;
-      const isVisible = rect.bottom > 0 && rect.top < viewportHeight;
-      if (!isVisible) {
-        setParallax(DEFAULT_SCROLL_PARALLAX);
-        return;
-      }
-
-      const sectionCenter = rect.top + rect.height / 2;
-      const viewportCenter = viewportHeight / 2;
-      const distanceFromCenter = (sectionCenter - viewportCenter) / viewportHeight;
-
-      setParallax({
-        imageTranslateY: distanceFromCenter * -42,
-        glowTranslateY: distanceFromCenter * 28,
-        frameTranslateY: distanceFromCenter * 14,
-      });
-    };
-
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
-  }, [disabled, ref]);
-
-  return disabled ? DEFAULT_SCROLL_PARALLAX : parallax;
-}
-
-function usePointerParallax(ref: React.RefObject<HTMLElement | null>, disabled: boolean) {
-  const [offset, setOffset] = useState<PointerParallax>({ x: 0, y: 0 });
-
-  const onPointerMove = useCallback(
-    (event: React.PointerEvent<HTMLElement>) => {
-      if (disabled || !ref.current) return;
-      const bounds = ref.current.getBoundingClientRect();
-      const normalizedX = ((event.clientX - bounds.left) / bounds.width) * 2 - 1;
-      const normalizedY = ((event.clientY - bounds.top) / bounds.height) * 2 - 1;
-      setOffset({ x: normalizedX * 10, y: normalizedY * -8 });
-    },
-    [disabled, ref],
-  );
-
-  const onPointerLeave = useCallback(() => {
-    setOffset({ x: 0, y: 0 });
-  }, []);
-
-  return { offset, onPointerMove, onPointerLeave };
-}
-
 function ChevronIcon({ direction }: { direction: "left" | "right" }) {
   return (
     <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
@@ -146,11 +66,9 @@ function ChevronIcon({ direction }: { direction: "left" | "right" }) {
 interface SlideImageProps {
   imageUrl: string | undefined;
   title: string;
-  className?: string;
-  parallaxStyle?: CSSProperties;
 }
 
-function SlideImage({ imageUrl, title, className = "", parallaxStyle }: SlideImageProps) {
+function SlideImage({ imageUrl, title }: SlideImageProps) {
   if (!imageUrl) {
     return (
       <div className="flex h-full min-h-[280px] w-full items-center justify-center bg-gradient-to-br from-[color:var(--brand)] via-[color:var(--brand-light)] to-[color:var(--brand-strong)]">
@@ -162,16 +80,13 @@ function SlideImage({ imageUrl, title, className = "", parallaxStyle }: SlideIma
   }
 
   return (
-    <div
-      className="absolute inset-0 will-change-transform motion-reduce:transform-none"
-      style={parallaxStyle}
-    >
+    <div className="absolute inset-0">
       <Image
         src={imageUrl}
         alt={title}
         fill
-        sizes="(max-width: 768px) 94vw, (max-width: 1280px) 88vw, 1400px"
-        className={`object-contain ${className}`}
+        sizes="(max-width: 768px) 94vw, (max-width: 1280px) 60vw, 820px"
+        className="object-contain"
       />
     </div>
   );
@@ -182,36 +97,25 @@ export function CompanyGallerySlider({ items, labels }: CompanyGallerySliderProp
   const defaultIndex = getDefaultSlideIndex(items.length);
   const [activeIndex, setActiveIndex] = useState(defaultIndex);
   const [isPaused, setIsPaused] = useState(false);
+  const [isInteracting, setIsInteracting] = useState(false);
   const [isInView, setIsInView] = useState(false);
   const [isMobileViewport, setIsMobileViewport] = useState(true);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [progressCycle, setProgressCycle] = useState(0);
   const touchStartX = useRef<number | null>(null);
   const regionRef = useRef<HTMLDivElement | null>(null);
-  const stageRef = useRef<HTMLDivElement | null>(null);
-  const viewportRef = useRef<HTMLDivElement | null>(null);
-
-  const motionDisabled = prefersReducedMotion;
-  const scrollParallax = useScrollParallax(stageRef, motionDisabled);
-  const {
-    offset: pointerParallax,
-    onPointerMove,
-    onPointerLeave,
-  } = usePointerParallax(viewportRef, motionDisabled);
-
   const slideCount = items.length;
   const activeItem = items[activeIndex];
-  const prevIndex = slideCount > 0 ? (activeIndex - 1 + slideCount) % slideCount : 0;
-  const nextIndex = slideCount > 0 ? (activeIndex + 1) % slideCount : 0;
   const showAutoplayProgress =
-    slideCount > 1 && isInView && !isPaused && !prefersReducedMotion;
+    slideCount > 1 && isInView && !isPaused && !isInteracting && !prefersReducedMotion;
 
-  const activeImageParallax: CSSProperties = motionDisabled
-    ? {}
-    : {
-        transform: `translate3d(${pointerParallax.x}px, ${scrollParallax.imageTranslateY + pointerParallax.y}px, 0)`,
-        transition: "transform 0.12s ease-out",
-      };
+  function tiltPhoto(event: React.PointerEvent<HTMLDivElement>) {
+    if (prefersReducedMotion || event.pointerType !== "mouse") return;
+    const stage = event.currentTarget;
+    const bounds = stage.getBoundingClientRect();
+    stage.style.setProperty("--turn", `${(event.clientX - bounds.left) / bounds.width - 0.5}`);
+    stage.style.setProperty("--lift", `${(event.clientY - bounds.top) / bounds.height - 0.5}`);
+  }
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -254,10 +158,10 @@ export function CompanyGallerySlider({ items, labels }: CompanyGallerySliderProp
   const goPrev = useCallback(() => goTo(activeIndex - 1), [activeIndex, goTo]);
 
   useEffect(() => {
-    if (slideCount <= 1 || !isInView || isPaused || prefersReducedMotion) return;
+    if (!showAutoplayProgress) return;
     const timer = window.setInterval(goNext, AUTOPLAY_MS);
     return () => window.clearInterval(timer);
-  }, [goNext, isInView, isPaused, prefersReducedMotion, slideCount]);
+  }, [goNext, showAutoplayProgress, progressCycle]);
 
   const onTouchStart = (event: React.TouchEvent) => {
     touchStartX.current = event.touches[0]?.clientX ?? null;
@@ -298,38 +202,28 @@ export function CompanyGallerySlider({ items, labels }: CompanyGallerySliderProp
       aria-roledescription="carousel"
       aria-label={text.sliderAriaLabel}
       onKeyDown={onKeyDown}
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-      onFocus={() => setIsPaused(true)}
+      onMouseEnter={() => setIsInteracting(true)}
+      onMouseLeave={() => setIsInteracting(false)}
+      onFocus={() => setIsInteracting(true)}
       onBlur={(event) => {
         if (regionRef.current?.contains(event.relatedTarget as Node | null)) return;
-        setIsPaused(false);
+        setIsInteracting(false);
       }}
       tabIndex={0}
     >
-      <div
-        className="gallery-frame relative overflow-visible rounded-[35px]"
-        style={
-          motionDisabled
-            ? undefined
-            : { transform: `translate3d(0, ${scrollParallax.frameTranslateY}px, 0)` }
-        }
-      >
+      <div className="gallery-frame relative rounded-[35px]">
         <div
-          ref={stageRef}
-          className="gallery-stage relative overflow-hidden rounded-[35px] bg-[#0d0818]"
+          className="gallery-stage relative overflow-hidden rounded-[35px] bg-[#431512]"
           onTouchStart={onTouchStart}
           onTouchEnd={onTouchEnd}
-          onPointerMove={onPointerMove}
-          onPointerLeave={onPointerLeave}
+          onPointerMove={tiltPhoto}
+          onPointerLeave={({ currentTarget }) => {
+            currentTarget.style.removeProperty("--turn");
+            currentTarget.style.removeProperty("--lift");
+          }}
         >
           <div
-            className="pointer-events-none absolute inset-0 will-change-transform motion-reduce:transform-none"
-            style={
-              motionDisabled
-                ? undefined
-                : { transform: `translate3d(0, ${scrollParallax.glowTranslateY}px, 0)` }
-            }
+            className="pointer-events-none absolute inset-0"
             aria-hidden="true"
           >
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_0%,rgba(204,115,31,0.28),transparent_68%)]" />
@@ -340,10 +234,31 @@ export function CompanyGallerySlider({ items, labels }: CompanyGallerySliderProp
             aria-hidden="true"
           />
 
-          <div className="relative z-10 flex items-center justify-start gap-4 px-4 pt-4 md:px-7 md:pt-5">
+          <div className="relative z-10 flex items-center justify-between gap-4 px-4 pt-4 md:px-7 md:pt-5">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.06] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.22em] text-white/88 backdrop-blur-sm">
               <span className="h-1.5 w-1.5 rounded-full bg-[color:var(--accent)] shadow-[0_0_10px_rgba(180,41,24,0.85)]" />
               {text.badge}
+            </div>
+            <div className="flex items-center gap-3">
+              <span className="gallery-count" aria-live={showAutoplayProgress ? "off" : "polite"}>
+                <span key={activeIndex}>{String(activeIndex + 1).padStart(2, "0")}</span>
+                <span className="text-white/70"> / {String(slideCount).padStart(2, "0")}</span>
+              </span>
+              {slideCount > 1 && !prefersReducedMotion ? (
+                <button
+                  type="button"
+                  className="grid size-10 cursor-pointer place-items-center rounded-full border border-white/40 text-white hover:bg-white/15"
+                  aria-label={isPaused ? text.playAutoplay : text.pauseAutoplay}
+                  onClick={() => {
+                    setIsPaused(!isPaused);
+                    setIsInteracting(false);
+                  }}
+                >
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path d={isPaused ? "M4 2L14 8L4 14Z" : "M3 2h3v12H3zM10 2h3v12h-3z"} />
+                  </svg>
+                </button>
+              ) : null}
             </div>
           </div>
 
@@ -362,77 +277,44 @@ export function CompanyGallerySlider({ items, labels }: CompanyGallerySliderProp
           ) : null}
 
           <div className="relative z-10 px-2 py-5 md:px-6 md:py-8">
-            <div
-              ref={viewportRef}
-              className="relative mx-auto flex aspect-[4/3] h-auto w-full max-w-6xl items-center justify-center md:aspect-auto md:h-[min(68vh,760px)]"
-            >
-              {slideCount > 1 && !isMobileViewport ? (
-                <>
-                  <button
-                    type="button"
-                    onClick={() => goTo(prevIndex)}
-                    aria-label={text.prevSlide}
-                    className="group/peek absolute left-0 z-10 hidden h-[72%] w-[14%] cursor-pointer overflow-hidden rounded-xl border border-white/8 bg-black/25 opacity-0 transition duration-500 hover:border-white/20 hover:opacity-100 md:block lg:left-2 lg:w-[12%] lg:opacity-35 lg:hover:opacity-80"
-                  >
-                    <SlideImage
-                      imageUrl={getHeroImageUrl(items[prevIndex]?.imageUrl)}
-                      title={items[prevIndex]?.title ?? ""}
-                      className="opacity-80 transition group-hover/peek:opacity-100"
-                    />
-                    <span className="pointer-events-none absolute inset-0 bg-black/45" aria-hidden="true" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => goTo(nextIndex)}
-                    aria-label={text.nextSlide}
-                    className="group/peek absolute right-0 z-10 hidden h-[72%] w-[14%] cursor-pointer overflow-hidden rounded-xl border border-white/8 bg-black/25 opacity-0 transition duration-500 hover:border-white/20 hover:opacity-100 md:block lg:right-2 lg:w-[12%] lg:opacity-35 lg:hover:opacity-80"
-                  >
-                    <SlideImage
-                      imageUrl={getHeroImageUrl(items[nextIndex]?.imageUrl)}
-                      title={items[nextIndex]?.title ?? ""}
-                      className="opacity-80 transition group-hover/peek:opacity-100"
-                    />
-                    <span className="pointer-events-none absolute inset-0 bg-black/45" aria-hidden="true" />
-                  </button>
-                </>
-              ) : null}
-
-              <div className="relative z-20 h-full w-full max-w-5xl px-1 md:px-10">
+            <div className="gallery-deck">
+              <div className={slideCount > 2 ? "gallery-track" : "gallery-track compact"}>
+                {slideCount > 2 && !isMobileViewport ? (
+                  <>
+                    <button type="button" tabIndex={-1} aria-label={text.prevSlide} onClick={goPrev} className="gallery-side gallery-prev right-full" />
+                    <button type="button" tabIndex={-1} aria-label={text.nextSlide} onClick={goNext} className="gallery-side gallery-next left-full" />
+                  </>
+                ) : null}
                 {items.map((item, index) => {
-                  const imageUrl = getHeroImageUrl(item.imageUrl);
-                  const isActive = index === activeIndex;
-                  const shouldLoad =
-                    isActive || (!isMobileViewport && (index === prevIndex || index === nextIndex));
-
+                  // Wrap neighbours around the ends of the filmstrip.
+                  const distance = (index - activeIndex + slideCount) % slideCount;
+                  const offset = distance > slideCount / 2 ? distance - slideCount : distance;
+                  const isActive = offset === 0;
+                  const backdrop = isActive && getThumbImageUrl(item.imageUrl);
+                  const isPreview = slideCount > 2 && !isMobileViewport && Math.abs(offset) === 1;
                   return (
                     <article
                       key={item.id}
                       aria-hidden={!isActive}
                       aria-current={isActive ? "true" : undefined}
-                      className={[
-                        "absolute inset-0 flex items-center justify-center",
-                        prefersReducedMotion
-                          ? isActive
-                            ? "z-20 opacity-100"
-                            : "pointer-events-none z-0 opacity-0"
-                          : isActive
-                            ? "gallery-slide-enter z-20 opacity-100"
-                            : "pointer-events-none z-0 opacity-0 transition-opacity duration-700 ease-out",
-                      ].join(" ")}
+                      data-offset={offset}
+                      className="gallery-photo"
                     >
-                      <div className="relative h-full w-full overflow-hidden rounded-2xl border border-white/12 bg-[#120a24]/80 shadow-[0_0_0_1px_rgba(255,255,255,0.04)_inset,0_40px_80px_-36px_rgba(0,0,0,0.85)] ring-1 ring-[color:var(--brand)]/20">
-                        <div
-                          className="pointer-events-none absolute -inset-8 bg-[radial-gradient(ellipse_at_center,rgba(204,115,31,0.22),transparent_70%)]"
-                          aria-hidden="true"
+                      {backdrop ? (
+                        <Image
+                          src={backdrop}
+                          alt=""
+                          fill
+                          sizes="(max-width: 767px) 64px, 96px"
+                          className="scale-110 object-cover opacity-60 blur-xl"
                         />
-                        {shouldLoad ? (
-                          <SlideImage
-                            imageUrl={imageUrl}
-                            title={item.title}
-                            parallaxStyle={isActive ? activeImageParallax : undefined}
-                          />
-                        ) : null}
-                      </div>
+                      ) : null}
+                      {isActive || isPreview ? (
+                        <SlideImage
+                          imageUrl={getHeroImageUrl(item.imageUrl)}
+                          title={item.title}
+                        />
+                      ) : null}
                     </article>
                   );
                 })}
@@ -443,7 +325,7 @@ export function CompanyGallerySlider({ items, labels }: CompanyGallerySliderProp
                       type="button"
                       onClick={goPrev}
                       aria-label={text.prevSlide}
-                      className="absolute left-1 top-1/2 z-30 inline-flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/18 bg-black/45 text-white shadow-[0_12px_28px_rgba(0,0,0,0.45)] backdrop-blur-md transition hover:border-[color:var(--brand-light)] hover:bg-[color:var(--brand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--brand-light)] md:-left-1 md:h-11 md:w-11"
+                      className="absolute left-1 top-1/2 z-30 inline-flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/18 bg-black/45 text-white shadow-[0_12px_28px_rgba(0,0,0,0.45)] backdrop-blur-md transition hover:border-[color:var(--brand-light)] hover:bg-[color:var(--brand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--brand-light)] md:-left-6 md:h-11 md:w-11"
                     >
                       <ChevronIcon direction="left" />
                     </button>
@@ -451,7 +333,7 @@ export function CompanyGallerySlider({ items, labels }: CompanyGallerySliderProp
                       type="button"
                       onClick={goNext}
                       aria-label={text.nextSlide}
-                      className="absolute right-1 top-1/2 z-30 inline-flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/18 bg-black/45 text-white shadow-[0_12px_28px_rgba(0,0,0,0.45)] backdrop-blur-md transition hover:border-[color:var(--brand-light)] hover:bg-[color:var(--brand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--brand-light)] md:-right-1 md:h-11 md:w-11"
+                      className="absolute right-1 top-1/2 z-30 inline-flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/18 bg-black/45 text-white shadow-[0_12px_28px_rgba(0,0,0,0.45)] backdrop-blur-md transition hover:border-[color:var(--brand-light)] hover:bg-[color:var(--brand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--brand-light)] md:-right-6 md:h-11 md:w-11"
                     >
                       <ChevronIcon direction="right" />
                     </button>
@@ -463,7 +345,7 @@ export function CompanyGallerySlider({ items, labels }: CompanyGallerySliderProp
 
           {slideCount > 1 ? (
             <div className="relative z-10 border-t border-white/8 bg-black/20 px-3 py-3 md:px-7 md:py-5">
-              <div className="mx-auto flex max-w-6xl items-center justify-center gap-1.5 overflow-x-auto pb-1 [scrollbar-width:thin] md:gap-2">
+              <div className="mx-auto flex max-w-6xl items-center justify-center-safe gap-1 overflow-x-auto py-1 [scrollbar-width:thin] md:gap-2">
                 {items.map((item, index) => {
                   const thumbUrl = getThumbImageUrl(item.imageUrl);
                   const isActive = index === activeIndex;
@@ -475,7 +357,7 @@ export function CompanyGallerySlider({ items, labels }: CompanyGallerySliderProp
                       aria-label={`${text.goToSlide} ${index + 1}`}
                       aria-current={isActive ? "true" : undefined}
                       className={[
-                        "group/thumb relative h-12 w-16 shrink-0 cursor-pointer overflow-hidden rounded-lg border transition duration-300 md:h-16 md:w-24",
+                        "group/thumb relative h-11 w-[clamp(44px,12vw,64px)] shrink-0 cursor-pointer overflow-hidden rounded-lg border transition duration-300 md:h-16 md:w-24",
                         isActive
                           ? "border-[color:var(--brand-light)] shadow-[0_0_24px_rgba(204,115,31,0.35)] ring-2 ring-[color:var(--brand-light)]/50"
                           : "border-white/15 opacity-70 hover:border-white/35 hover:opacity-100",

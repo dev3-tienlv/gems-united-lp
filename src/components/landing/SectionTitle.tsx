@@ -25,7 +25,7 @@ export function SectionTitle({
   return (
     <header className={align === "center" ? `mx-auto ${maxWidthClass} text-center` : maxWidthClass}>
       {eyebrow ? (
-        <p className="mb-3 text-[12px] font-bold uppercase tracking-[0.22em] text-[color:var(--brand)]">
+        <p className="section-kicker mb-3 text-[12px] font-bold uppercase tracking-[0.22em] text-[color:var(--brand)]">
           {eyebrow}
         </p>
       ) : null}

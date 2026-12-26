@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SpringScene } from "./SpringScene";
 import { Magnetic } from "@/components/effects/Magnetic";
 import { getMessages } from "@/i18n/messages";
 import type { Locale } from "@/i18n/types";
@@ -11,7 +12,8 @@ export function Hero({ locale }: HeroProps) {
   const text = getMessages(locale);
   return (
     <section id="home" className="tet-hero">
-      <div className="mx-auto w-full max-w-7xl px-5 md:px-8">
+      <SpringScene />
+      <div className="relative mx-auto w-full max-w-7xl px-5 md:px-8">
         <div className="tet-copy">
           <p className="hero-badge">{text.hero.badge}</p>
           <h1 className="mt-5 text-balance">

@@ -18,17 +18,8 @@ export function MissionVisual({ locale }: MissionVisualProps) {
 
   return (
     <div className="relative mx-auto w-full max-w-xl md:max-w-none">
-      <div
-        className="pointer-events-none absolute -left-10 top-1/2 h-[min(420px,70vw)] w-[min(420px,70vw)] -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_center,rgba(204,115,31,0.28)_0%,transparent_68%)] blur-2xl"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute right-0 top-0 h-44 w-44 rounded-full bg-[radial-gradient(circle_at_center,rgba(149,42,24,0.18)_0%,transparent_65%)] blur-xl"
-        aria-hidden="true"
-      />
-
       <div className="relative rounded-[28px] border border-[color:var(--brand)]/15 bg-[color:var(--soft)]/80 p-2.5 shadow-[0_24px_52px_rgba(149,42,24,0.1)] ring-1 ring-[color:var(--line)] backdrop-blur-md sm:p-3 md:p-3.5">
-        <div className="grid grid-cols-2 gap-2 sm:gap-3 md:gap-3.5">
+        <div className="depth-grid grid grid-cols-2 gap-2 sm:gap-3 md:gap-3.5">
           {tiles.map((tile, index) => {
             const letter = getTileLetter(index);
             const accent = missionTileGradients[letter];

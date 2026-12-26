@@ -50,6 +50,8 @@ export function CompanyGallery({ items, locale }: CompanyGalleryProps) {
                     nextSlide: text.nextSlide,
                     goToSlide: text.goToSlide,
                     badge: text.badge,
+                    pauseAutoplay: text.pauseAutoplay,
+                    playAutoplay: text.playAutoplay,
                   }}
                 />
               </Reveal>

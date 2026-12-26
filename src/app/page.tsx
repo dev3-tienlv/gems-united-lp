@@ -45,7 +45,7 @@ export default async function Home() {
                 maxWidth="4xl"
               />
             </Reveal>
-            <div className="mt-14 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+            <div className="depth-grid mt-14 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
               {text.home.values.map((item, index) => (
                 <Reveal key={`${item.shortCode}-${index}`} delay={(index % 4) * 0.05}>
                   <ValueCard item={item} />
@@ -68,7 +68,7 @@ export default async function Home() {
                 description={text.home.careersDescription}
               />
             </Reveal>
-            <div className="mt-14 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+            <div className="depth-grid mt-14 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
               {content.careers.map((career, index) => (
                 <Reveal key={`${career.id}-${index}`} delay={(index % 3) * 0.05}>
                   <CareerCard item={career} locale={locale} />
@@ -87,7 +87,7 @@ export default async function Home() {
                 description={text.home.blogsDescription}
               />
             </Reveal>
-            <div className="mt-14 grid gap-6 md:grid-cols-3">
+            <div className="depth-grid mt-14 grid gap-6 md:grid-cols-3">
               {content.blogs.map((blog, index) => (
                 <Reveal key={`${blog.slug || blog.title}-${index}`}>
                   <BlogCard item={blog} locale={locale} />
@@ -97,7 +97,7 @@ export default async function Home() {
           </div>
         </section>
 
-        <ContactSection locale={locale} sectionClassName="bg-[color:var(--surface)] pb-20 pt-10 md:pb-40 md:pt-16" />
+        <ContactSection locale={locale} sectionClassName="bg-[color:var(--surface)] pt-10 md:pt-16" />
       </main>
       <Footer locale={locale} />
     </div>

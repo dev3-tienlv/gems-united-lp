@@ -65,7 +65,7 @@ export function CareerCard({ item, locale }: { item: CareerItem; locale: Locale 
     <Link
       href={`/careers/${item.slug || item.id}`}
       prefetch={false}
-      className="group relative block aspect-square overflow-hidden rounded-3xl border-2 border-[color:var(--brand)] bg-[color:var(--soft)] focus-visible:ring-2 focus-visible:ring-[color:var(--brand-light)]"
+      className="light-trace group relative block aspect-square overflow-hidden rounded-3xl border-2 border-[color:var(--brand)] bg-[color:var(--soft)] focus-visible:ring-2 focus-visible:ring-[color:var(--brand-light)]"
       aria-label={`${text.cards.hiring} ${item.title}`}
     >
       {item.imageUrl ? (
@@ -117,7 +117,7 @@ export function BlogCard({ item, locale }: { item: BlogItem; locale: Locale }) {
   const readHref = item.slug ? `/blog/${item.slug}` : item.permalink;
   const isExternal = Boolean(readHref && /^https?:\/\//.test(readHref));
   const content = (
-    <div className="group overflow-hidden rounded-3xl border border-[color:var(--line)] bg-[color:var(--surface)] transition group-hover:-translate-y-1 group-hover:shadow-[0_18px_40px_rgba(25,12,52,0.10)]">
+    <div className="light-trace relative group overflow-hidden rounded-3xl border border-[color:var(--line)] bg-[color:var(--surface)] transition group-hover:-translate-y-1 group-hover:shadow-[0_18px_40px_rgba(25,12,52,0.10)]">
       {item.imageUrl ? (
         <div className="relative h-48 w-full overflow-hidden bg-[color:var(--soft)]">
           <Image
