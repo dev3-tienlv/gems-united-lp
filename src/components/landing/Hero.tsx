@@ -10,20 +10,14 @@ interface HeroProps {
 export function Hero({ locale }: HeroProps) {
   const text = getMessages(locale);
   return (
-    <section
-      id="home"
-      className="winter-hero-section relative overflow-hidden bg-transparent"
-    >
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 px-5 pb-[420px] pt-12 md:grid-cols-[1.1fr_1fr] md:px-8 md:pb-28 md:pt-24">
-        <div>
-          <p className="inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[color:var(--brand)] shadow-[0_4px_18px_rgba(111,66,201,0.12)] [background-color:var(--hero-badge-bg)]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[color:var(--accent)]" />
-            {text.hero.badge}
-          </p>
-          <h1 className="mt-6 font-display text-[clamp(36px,8vw,60px)] font-extrabold leading-[1.05] tracking-tight text-[color:var(--ink)]">
+    <section id="home" className="tet-hero">
+      <div className="mx-auto w-full max-w-7xl px-5 md:px-8">
+        <div className="tet-copy">
+          <p className="hero-badge">{text.hero.badge}</p>
+          <h1 className="mt-5 text-balance">
             {text.hero.title}
           </h1>
-          <p className="mt-6 max-w-xl text-base leading-7 text-[color:var(--muted)] md:text-lg">
+          <p className="mt-5 max-w-xl text-base leading-7 text-[color:var(--muted)] md:text-lg">
             {text.hero.description}
           </p>
 
@@ -31,7 +25,7 @@ export function Hero({ locale }: HeroProps) {
             <Magnetic>
               <Link
                 href="/#contact"
-                className="group inline-flex items-center gap-2 rounded-full bg-[color:var(--accent)] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_14px_30px_rgba(126,217,87,0.35)] transition hover:bg-[color:var(--accent-strong)]"
+                className="group inline-flex items-center gap-2 rounded-full bg-[color:var(--accent)] px-5 lg:px-7 py-3.5 text-sm font-semibold text-white shadow-[0_14px_30px_rgba(180,41,24,0.35)] transition hover:bg-[color:var(--accent-strong)]"
               >
                 {text.hero.ctaPrimary}
                 <svg
@@ -49,15 +43,13 @@ export function Hero({ locale }: HeroProps) {
             <Magnetic>
               <Link
                 href="/#designs"
-                className="inline-flex items-center gap-2 rounded-full border border-[color:var(--line)] bg-[color:var(--surface)] px-7 py-3.5 text-sm font-semibold text-[color:var(--ink-2)] transition hover:border-[color:var(--brand-light)] hover:text-[color:var(--brand)]"
+                className="inline-flex items-center gap-2 rounded-full border border-[color:var(--line)] bg-[color:var(--surface)] px-5 lg:px-7 py-3.5 text-sm font-semibold text-[color:var(--ink-2)] transition hover:border-[color:var(--brand-light)] hover:text-[color:var(--brand)]"
               >
                 {text.hero.ctaSecondary}
               </Link>
             </Magnetic>
           </div>
         </div>
-
-        <div className="hidden md:block" aria-hidden="true" />
       </div>
     </section>
   );

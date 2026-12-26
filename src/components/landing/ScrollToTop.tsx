@@ -62,9 +62,9 @@ export function ScrollToTop({ locale }: ScrollToTopProps) {
         "right-[max(1.25rem,env(safe-area-inset-right))]",
         "bottom-[calc(5.5rem+env(safe-area-inset-bottom,0px))]",
         "border-2 border-[color:var(--brand)] bg-[radial-gradient(circle_at_32%_28%,color-mix(in_srgb,var(--accent)_90%,white),color-mix(in_srgb,var(--accent-strong)_92%,#0a0818))]",
-        "shadow-[0_12px_28px_rgba(126,217,87,0.38),0_0_0_1px_color-mix(in_srgb,var(--brand)_25%,transparent)]",
+        "shadow-[0_12px_28px_rgba(180,41,24,0.38),0_0_0_1px_color-mix(in_srgb,var(--brand)_25%,transparent)]",
         "transition-[opacity,transform,box-shadow,filter,background-color,border-color] duration-300 ease-out motion-reduce:transition-none",
-        "hover:scale-[1.04] hover:border-[color:var(--brand-light)] hover:brightness-[1.02] hover:shadow-[0_16px_34px_rgba(126,217,87,0.45),0_0_0_1px_color-mix(in_srgb,var(--brand-light)_40%,transparent)]",
+        "hover:scale-[1.04] hover:border-[color:var(--brand-light)] hover:brightness-[1.02] hover:shadow-[0_16px_34px_rgba(180,41,24,0.45),0_0_0_1px_color-mix(in_srgb,var(--brand-light)_40%,transparent)]",
         "active:scale-[0.97]",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--brand)]",
         visible

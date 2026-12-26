@@ -2,31 +2,31 @@
 @plugin "@tailwindcss/typography";
 
 :root {
-  --bg: #ffffff;
-  --fg: #14102b;
-  --muted: #5a527c;
-  --line: #ece8f7;
-  --soft: #f7f5ff;
+  --bg: #fffbf2;
+  --fg: #351b16;
+  --muted: #715045;
+  --line: #ebd5b6;
+  --soft: #fff1d9;
 
-  --surface: #ffffff;
-  --surface-glass: rgba(255, 255, 255, 0.88);
+  --surface: #fffdf8;
+  --surface-glass: rgba(255, 251, 242, 0.96);
 
-  --brand: #6f42c9;
-  --brand-strong: #6235b8;
-  --brand-light: #8c52ff;
-  --brand-soft: #efe5ff;
-  --blob-primary: #6d4da9;
-  --deco-purple: #8c52ff;
-  --deco-lime: #a6ff00;
+  --brand: #a51c13;
+  --brand-strong: #851611;
+  --brand-light: #d54824;
+  --brand-soft: #ffe5ce;
+  --blob-primary: #871814;
+  --deco-purple: #d54824;
+  --deco-lime: #f8b73f;
 
-  --accent: #7ed957;
-  --accent-strong: #63c746;
+  --accent: #bf2916;
+  --accent-strong: #981809;
 
   --success: #2dbf6c;
-  --ink: #1b1332;
-  --ink-2: #2a2340;
+  --ink: #511912;
+  --ink-2: #522f21;
 
-  --hero-from: #f5efff;
+  --hero-from: #fff3db;
   --hero-via: #ffffff;
   --hero-to: #ffffff;
   --hero-fade-bottom: #ffffff;
@@ -35,50 +35,53 @@
   --hero-stat-bg: rgba(255, 255, 255, 0.92);
   --hero-stat-border: rgba(255, 255, 255, 0.2);
   --about-hero-from: var(--hero-from);
-  --about-hero-to: #ece4ff;
-  --about-card-shadow: 0 24px 48px rgba(111, 66, 201, 0.1);
-  --about-pipeline-connector: rgba(140, 82, 255, 0.3);
+  --about-hero-to: #ffe5b9;
+  --about-card-shadow: 0 24px 48px rgba(152, 45, 21, 0.1);
+  --about-pipeline-connector: rgba(205, 130, 45, 0.3);
 
-  --philosophy-from: #f5efff;
-  --philosophy-via: #f7f5ff;
-  --philosophy-to: #e8eefc;
+  --philosophy-from: #fff3db;
+  --philosophy-via: #fff1d9;
+  --philosophy-to: #fce4bf;
 
-  --overlay-deep: #0c0820;
+  --overlay-deep: #30110b;
 }
 
 .dark {
   color-scheme: dark;
+  --brand: #ffb868;
+  --brand-strong: #ffcd85;
+  --brand-light: #ffcd85;
 
-  --bg: #0c0914;
-  --fg: #ebe7f7;
-  --muted: #b6abd6;
-  --line: rgba(140, 82, 255, 0.32);
-  --soft: #151022;
+  --bg: #21100e;
+  --fg: #fff3e2;
+  --muted: #dfc2ac;
+  --line: rgba(205, 130, 45, 0.32);
+  --soft: #301815;
 
-  --surface: #181528;
-  --surface-glass: rgba(24, 21, 40, 0.92);
+  --surface: #3c211b;
+  --surface-glass: rgba(55, 25, 20, 0.92);
 
-  --brand-soft: rgba(140, 82, 255, 0.2);
+  --brand-soft: rgba(205, 130, 45, 0.2);
 
-  --ink: #f3effc;
-  --ink-2: #d5cce8;
+  --ink: #fff3da;
+  --ink-2: #f7e0c6;
 
-  --hero-from: #1a152a;
-  --hero-via: #141022;
-  --hero-to: #0c0914;
-  --hero-fade-bottom: #151022;
-  --hero-badge-bg: rgba(24, 21, 40, 0.78);
+  --hero-from: #311816;
+  --hero-via: #2c1612;
+  --hero-to: #21100e;
+  --hero-fade-bottom: #301815;
+  --hero-badge-bg: rgba(55, 25, 20, 0.78);
   --hero-spark: rgba(255, 255, 255, 0.45);
-  --hero-stat-bg: rgba(24, 21, 40, 0.88);
-  --hero-stat-border: rgba(140, 82, 255, 0.35);
-  --about-hero-from: #1a152a;
-  --about-hero-to: #2a1f4a;
+  --hero-stat-bg: rgba(55, 25, 20, 0.88);
+  --hero-stat-border: rgba(205, 130, 45, 0.35);
+  --about-hero-from: #311816;
+  --about-hero-to: #48231b;
   --about-card-shadow: 0 24px 48px rgba(0, 0, 0, 0.3);
-  --about-pipeline-connector: rgba(140, 82, 255, 0.45);
+  --about-pipeline-connector: rgba(205, 130, 45, 0.45);
 
-  --philosophy-from: #1a1628;
-  --philosophy-via: #161222;
-  --philosophy-to: #121c2a;
+  --philosophy-from: #341c18;
+  --philosophy-via: #311816;
+  --philosophy-to: #241b15;
 
   --overlay-deep: #030306;
 }
@@ -111,18 +114,141 @@ body {
   font-family: var(--ff-body), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto;
 }
 
-.home-winter-hero > header,
-.home-winter-hero #home,
-.dark .home-winter-hero > header,
-.dark .home-winter-hero #home {
-  --ink: #1b1332;
-  --ink-2: #2a2340;
-  --muted: #5a527c;
-  --line: #ded3f3;
-  --soft: #f7f5ff;
-  --surface: #ffffff;
-  --surface-glass: rgba(255, 255, 255, 0.9);
-  --hero-badge-bg: rgba(255, 255, 255, 0.9);
+/* Tết */
+.tet-home > header, .tet-page > header {
+  background-color: var(--surface-glass);
+  border-bottom: 1px solid var(--line);
+}
+
+.tet-page > header::before, .tet-status::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(50vw, 420px);
+  aspect-ratio: 16 / 9;
+  background: url("/tet/branch.webp") top right / contain no-repeat;
+  pointer-events: none;
+}
+
+.tet-page > header::before {
+  z-index: -1;
+}
+
+.tet-page > header nav {
+  background: var(--surface-glass);
+  border-radius: 999px;
+  padding: 0.5rem 0.75rem;
+}
+
+.dark .tet-logo {
+  background: #fff7e6;
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+
+h1, h2.font-display {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.dark .text-white {
+  --brand: var(--accent);
+  --brand-strong: var(--accent-strong);
+}
+
+.tet-home > footer, .tet-page:not(.tet-about) > footer {
+  margin-top: 6rem;
+}
+
+body .loader-screen {
+  background: url("/tet/branch.webp") top right / min(50vw, 420px) auto no-repeat, var(--bg);
+}
+
+.tet-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: min(44vw, 720px);
+  padding-block: clamp(2rem, 3vw, 3rem) clamp(3rem, 5vw, 5rem);
+  background: linear-gradient(115deg, #fff7e5, #ffe0b1);
+  --muted: #5f372a;
+  --ink-2: #832116;
+  --surface: #fffaf1;
+  --line: #d59b62;
+}
+
+.tet-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(86%, 1440px);
+  background: url("/tet/hero.webp") right center / 100% 100% no-repeat;
+  mask-image: linear-gradient(to right, transparent, black 38%);
+  z-index: -1;
+}
+
+.tet-copy {
+  width: 42%;
+  max-width: 530px;
+}
+
+.hero-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  color: #a32715;
+  font-size: 0.8rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.19em;
+}
+
+.hero-badge::before, .hero-badge::after {
+  content: "";
+  width: 2.5rem;
+  height: 3px;
+  border-block: 1px solid #c38328;
+}
+
+.tet-copy h1 {
+  color: #931913;
+  font-size: clamp(2.25rem, 3.5vw, 3.5rem);
+  line-height: 1.1;
+}
+
+@media (max-width: 1023px) {
+  .tet-hero {
+    padding-block: 2.5rem 70vw;
+  }
+
+  .tet-hero::before {
+    inset: auto 0 0;
+    width: 100%;
+    height: 75vw;
+    background-size: auto 100%;
+    mask-image: linear-gradient(transparent, black 18%);
+  }
+
+  .tet-copy {
+    width: 100%;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .tet-copy h1 {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+
+  .hero-badge, .tet-copy > div {
+    justify-content: center;
+  }
+
+  .hero-badge {
+    font-size: 0.68rem;
+  }
 }
 
 button,
@@ -142,7 +268,7 @@ select {
 }
 
 .dark ::selection {
-  background: rgba(140, 82, 255, 0.35);
+  background: rgba(205, 130, 45, 0.35);
   color: var(--fg);
 }
 
@@ -258,7 +384,7 @@ select {
   min-height: 100vh;
   padding: 2rem 1.5rem;
   background:
-    radial-gradient(circle at 18% 12%, rgba(140, 82, 255, 0.18), transparent 55%),
+    radial-gradient(circle at 18% 12%, rgba(205, 130, 45, 0.18), transparent 55%),
     radial-gradient(circle at 82% 88%, rgba(255, 107, 61, 0.14), transparent 60%),
     var(--bg);
   overflow: hidden;
@@ -277,8 +403,8 @@ select {
 
 .loader-screen::before {
   background-image:
-    linear-gradient(rgba(111, 66, 201, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(111, 66, 201, 0.06) 1px, transparent 1px);
+    linear-gradient(rgba(152, 45, 21, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(152, 45, 21, 0.06) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse at center, black 35%, transparent 75%);
   opacity: 0.5;
@@ -306,7 +432,7 @@ select {
   position: relative;
   width: 96px;
   height: 96px;
-  filter: drop-shadow(0 16px 32px rgba(111, 66, 201, 0.32));
+  filter: drop-shadow(0 16px 32px rgba(152, 45, 21, 0.32));
   animation: loader-bob 3s ease-in-out infinite;
 }
 
@@ -375,7 +501,7 @@ select {
   width: min(280px, 60vw);
   height: 2px;
   border-radius: 999px;
-  background: rgba(111, 66, 201, 0.14);
+  background: rgba(152, 45, 21, 0.14);
   overflow: hidden;
   margin-top: 0.5rem;
   opacity: 0;

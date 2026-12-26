@@ -7,7 +7,6 @@ import { CareerCard } from "@/components/landing/cards";
 import { Header } from "@/components/landing/Header";
 import { Reveal } from "@/components/motion/Reveal";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { WinterPageShell } from "@/components/xmas/WinterPageDecor";
 import { CONTACT_EMAIL, CONTACT_MAILTO } from "@/lib/constants";
 import { jobPostingJsonLd } from "@/lib/seo";
 import { getLocale } from "@/i18n/locale";
@@ -215,11 +214,11 @@ export default async function CareerDetailPage({ params }: CareerDetailPageProps
   });
 
   return (
-    <WinterPageShell>
+    <div className="tet-page">
       <Header locale={locale} />
       <main id="main-content">
         <JsonLd data={jobPostingJsonLd(career, locale)} />
-        <section className="winter-transparent-section relative overflow-hidden">
+        <section className="relative overflow-hidden">
           <div className="pointer-events-none absolute -right-32 -top-32 h-[520px] w-[520px] rounded-full bg-[color:var(--brand)]/15 blur-3xl" />
           <div className="pointer-events-none absolute -left-24 top-40 h-[360px] w-[360px] rounded-full bg-[color:var(--brand-light)]/15 blur-3xl" />
           <div className="relative mx-auto grid w-full max-w-7xl gap-12 px-5 pb-20 pt-16 md:grid-cols-[1fr_1fr] md:px-8 md:pb-24 md:pt-24">
@@ -259,7 +258,7 @@ export default async function CareerDetailPage({ params }: CareerDetailPageProps
                   href={applyHref}
                   target={applyHref.startsWith("http") ? "_blank" : undefined}
                   rel={applyHref.startsWith("http") ? "noopener noreferrer" : undefined}
-                  className="inline-flex items-center gap-2 rounded-full bg-[color:var(--accent)] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_14px_30px_rgba(126,217,87,0.35)] transition hover:bg-[color:var(--accent-strong)]"
+                  className="inline-flex items-center gap-2 rounded-full bg-[color:var(--accent)] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_14px_30px_rgba(180,41,24,0.35)] transition hover:bg-[color:var(--accent-strong)]"
                 >
                   {text.common.applyNow}
                   <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
@@ -312,7 +311,7 @@ export default async function CareerDetailPage({ params }: CareerDetailPageProps
           </div>
         </section>
 
-        <section className="winter-transparent-section pb-20 pt-20 md:pb-24 md:pt-24">
+        <section className="pb-20 pt-20 md:pb-24 md:pt-24">
           <div className="mx-auto w-full max-w-7xl px-5 md:px-8">
             <Reveal>
               <p className="text-[12px] font-bold uppercase tracking-[0.22em] text-[color:var(--brand)]">
@@ -345,7 +344,7 @@ export default async function CareerDetailPage({ params }: CareerDetailPageProps
                               key={`${section.title}-${lineIndex}`}
                               className="flex gap-3.5"
                             >
-                              <span className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-[color:var(--brand)] shadow-[0_0_0_4px_rgba(111,66,201,0.12)]" />
+                              <span className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-[color:var(--brand)] shadow-[0_0_0_4px_rgba(149,42,24,0.12)]" />
                               <div className="min-w-0">
                                 <p className="text-[color:var(--ink-2)]">{item.text}</p>
                                 {item.children.length > 0 ? (
@@ -370,7 +369,7 @@ export default async function CareerDetailPage({ params }: CareerDetailPageProps
                 <ul className="mt-8 space-y-3.5 rounded-3xl border border-[color:var(--line)] bg-[color:var(--surface)] p-5 text-base leading-7 text-[color:var(--muted)] shadow-[0_10px_30px_rgba(25,12,52,0.04)] md:p-6 md:text-[17px]">
                   {summaryItems.map((item, lineIndex) => (
                     <li key={`summary-${lineIndex}`} className="flex gap-3.5 pl-3 md:pl-4">
-                      <span className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-[color:var(--brand)] shadow-[0_0_0_4px_rgba(111,66,201,0.12)]" />
+                      <span className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-[color:var(--brand)] shadow-[0_0_0_4px_rgba(149,42,24,0.12)]" />
                       <div className="min-w-0">
                         <p className="text-[color:var(--ink-2)]">{item.text}</p>
                         {item.children.length > 0 ? (
@@ -403,7 +402,7 @@ export default async function CareerDetailPage({ params }: CareerDetailPageProps
                       <span>{text.common.workLocation}</span>
                     </h3>
                     <div className="mt-4 flex gap-3.5 pl-3 text-base leading-7 text-[color:var(--muted)] md:pl-4 md:text-[17px]">
-                      <span className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-[color:var(--brand)] shadow-[0_0_0_4px_rgba(111,66,201,0.12)]" />
+                      <span className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-[color:var(--brand)] shadow-[0_0_0_4px_rgba(149,42,24,0.12)]" />
                       <p className="text-[color:var(--ink-2)]">{fields.location}</p>
                     </div>
                   </section>
@@ -418,7 +417,7 @@ export default async function CareerDetailPage({ params }: CareerDetailPageProps
                       <ul className="mt-4 space-y-3.5 pl-3 text-base leading-7 text-[color:var(--muted)] md:pl-4 md:text-[17px]">
                         {workScheduleItems.map((item, lineIndex) => (
                           <li key={`work-${lineIndex}`} className="flex gap-3.5">
-                            <span className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-[color:var(--brand)] shadow-[0_0_0_4px_rgba(111,66,201,0.12)]" />
+                            <span className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-[color:var(--brand)] shadow-[0_0_0_4px_rgba(149,42,24,0.12)]" />
                             <div className="min-w-0">
                               <p className="text-[color:var(--ink-2)]">{item.text}</p>
                               {item.children.length > 0 ? (
@@ -480,7 +479,7 @@ export default async function CareerDetailPage({ params }: CareerDetailPageProps
         </section>
 
         {relatedCareers.length > 0 ? (
-          <section className="winter-transparent-section pb-32 md:pb-40">
+          <section className="pb-32 md:pb-40">
             <div className="mx-auto w-full max-w-7xl px-5 md:px-8">
               <Reveal>
                 <div className="flex items-end justify-between gap-4">
@@ -523,6 +522,6 @@ export default async function CareerDetailPage({ params }: CareerDetailPageProps
         ) : null}
       </main>
       <Footer locale={locale} />
-    </WinterPageShell>
+    </div>
   );
 }

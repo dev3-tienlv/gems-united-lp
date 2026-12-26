@@ -8,8 +8,6 @@ import { CompanyGallery } from "@/components/landing/CompanyGallery";
 import { OurDesigns } from "@/components/landing/OurDesigns";
 import { ContactSection } from "@/components/landing/ContactSection";
 import { SectionTitle } from "@/components/landing/SectionTitle";
-import { WinterHeroBackdrop } from "@/components/landing/WinterHeroBackdrop";
-import { WinterSectionBackgrounds } from "@/components/landing/WinterSectionBackgrounds";
 import { BlogCard, CareerCard, ValueCard } from "@/components/landing/cards";
 import { Reveal } from "@/components/motion/Reveal";
 import { getLocale } from "@/i18n/locale";
@@ -28,12 +26,7 @@ export default async function Home() {
   const text = getMessages(locale);
 
   return (
-    <div
-      className="home-winter-hero"
-      style={{ position: "relative", backgroundColor: "#f4efff" }}
-    >
-      <WinterHeroBackdrop />
-      <WinterSectionBackgrounds />
+    <div className="tet-home">
       <Header locale={locale} />
       <main id="main-content">
         <Hero locale={locale} />

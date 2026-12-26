@@ -18,7 +18,7 @@ export function AboutHero({ locale }: AboutHeroProps) {
 
       <div className="relative mx-auto grid w-full max-w-7xl items-center gap-10 px-5 pb-16 pt-16 md:grid-cols-[1.12fr_1fr] md:px-8 md:pb-20 md:pt-20">
         <Reveal>
-          <p className="inline-flex items-center gap-2 rounded-full bg-[color:var(--surface)] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[color:var(--brand)] shadow-[0_8px_24px_rgba(111,66,201,0.12)]">
+          <p className="inline-flex items-center gap-2 rounded-full bg-[color:var(--surface)] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[color:var(--brand)] shadow-[0_8px_24px_rgba(149,42,24,0.12)]">
             <span className="h-1.5 w-1.5 rounded-full bg-[color:var(--accent)]" />
             {text.eyebrow}
           </p>
@@ -32,7 +32,7 @@ export function AboutHero({ locale }: AboutHeroProps) {
             <Magnetic>
               <Link
                 href="/#contact"
-                className="inline-flex min-h-11 items-center rounded-full bg-[color:var(--accent)] px-7 py-3 text-sm font-semibold text-white shadow-[0_14px_30px_rgba(126,217,87,0.34)] transition hover:bg-[color:var(--accent-strong)]"
+                className="inline-flex min-h-11 items-center rounded-full bg-[color:var(--accent)] px-7 py-3 text-sm font-semibold text-white shadow-[0_14px_30px_rgba(180,41,24,0.34)] transition hover:bg-[color:var(--accent-strong)]"
               >
                 {text.ctaPrimary}
               </Link>
@@ -50,12 +50,12 @@ export function AboutHero({ locale }: AboutHeroProps) {
 
         <Reveal delay={0.1} className="relative flex items-center justify-center md:justify-end">
           <Interactive3DVisual
-            src="/mission-3d.png"
+            src="/tet/gifts.webp"
             alt={text.imageAlt}
             width={560}
             height={560}
             sizes="(max-width: 768px) 360px, 560px"
-            containerClassName="h-[360px] w-[360px] md:h-[560px] md:w-[560px]"
+            containerClassName="aspect-square w-full max-w-[560px]"
             imageClassName="drop-shadow-[0_28px_40px_rgba(27,19,50,0.22)]"
             priority
           />

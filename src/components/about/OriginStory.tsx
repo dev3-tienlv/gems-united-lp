@@ -25,12 +25,12 @@ export function OriginStory({ locale }: OriginStoryProps) {
         <Reveal delay={0.08}>
           <article className="relative flex justify-center p-4 md:p-6">
             <Interactive3DVisual
-              src="/journey-3d-v2.png"
+              src="/tet/journey.webp"
               alt={text.imageAlt}
               width={520}
               height={520}
               sizes="(max-width: 768px) 360px, 520px"
-              containerClassName="h-[340px] w-[340px] md:h-[520px] md:w-[520px]"
+              containerClassName="aspect-square w-full max-w-[520px]"
               imageClassName="drop-shadow-[0_28px_36px_rgba(27,19,50,0.22)]"
             />
           </article>

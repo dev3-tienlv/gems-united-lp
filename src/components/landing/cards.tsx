@@ -32,7 +32,7 @@ export function ValueCard({ item }: { item: ValueItem }) {
       </span>
       <div className="relative">
         <span
-          className="inline-flex h-9 w-9 items-center justify-center rounded-xl font-display text-lg font-extrabold text-white shadow-[0_10px_24px_rgba(111,66,201,0.25)] md:h-12 md:w-12 md:rounded-2xl md:text-2xl"
+          className="inline-flex h-9 w-9 items-center justify-center rounded-xl font-display text-lg font-extrabold text-white shadow-[0_10px_24px_rgba(149,42,24,0.25)] md:h-12 md:w-12 md:rounded-2xl md:text-2xl"
           style={{
             background: `linear-gradient(135deg, ${accent.from}, ${accent.to})`,
           }}

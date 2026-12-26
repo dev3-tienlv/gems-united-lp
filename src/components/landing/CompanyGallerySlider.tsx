@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
-import { WinterOrnament } from "@/components/xmas/WinterPageDecor";
 import type { Locale } from "@/i18n/types";
 import { withWixImageDelivery } from "@/lib/wix-media";
 import type { CompanyImageItem } from "@/types/landing";
@@ -333,7 +332,7 @@ export function CompanyGallerySlider({ items, labels }: CompanyGallerySliderProp
             }
             aria-hidden="true"
           >
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_0%,rgba(140,82,255,0.28),transparent_68%)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_0%,rgba(204,115,31,0.28),transparent_68%)]" />
             <div className="absolute inset-0 opacity-[0.035] [background-image:radial-gradient(rgba(255,255,255,0.95)_0.5px,transparent_0.5px)] [background-size:4px_4px]" />
           </div>
           <div
@@ -343,7 +342,7 @@ export function CompanyGallerySlider({ items, labels }: CompanyGallerySliderProp
 
           <div className="relative z-10 flex items-center justify-start gap-4 px-4 pt-4 md:px-7 md:pt-5">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.06] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.22em] text-white/88 backdrop-blur-sm">
-              <span className="h-1.5 w-1.5 rounded-full bg-[color:var(--accent)] shadow-[0_0_10px_rgba(126,217,87,0.85)]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[color:var(--accent)] shadow-[0_0_10px_rgba(180,41,24,0.85)]" />
               {text.badge}
             </div>
           </div>
@@ -353,7 +352,7 @@ export function CompanyGallerySlider({ items, labels }: CompanyGallerySliderProp
               <div
                 key={progressCycle}
                 className={[
-                  "h-full origin-left rounded-full bg-gradient-to-r from-[color:var(--accent)] via-[#b388ff] to-[color:var(--brand-light)]",
+                  "h-full origin-left rounded-full bg-gradient-to-r from-[color:var(--accent)] via-[#ffda81] to-[color:var(--brand-light)]",
                   showAutoplayProgress ? "gallery-progress-bar" : "w-0",
                 ].join(" ")}
                 style={showAutoplayProgress ? { animationDuration: `${AUTOPLAY_MS}ms` } : undefined}
@@ -423,7 +422,7 @@ export function CompanyGallerySlider({ items, labels }: CompanyGallerySliderProp
                     >
                       <div className="relative h-full w-full overflow-hidden rounded-2xl border border-white/12 bg-[#120a24]/80 shadow-[0_0_0_1px_rgba(255,255,255,0.04)_inset,0_40px_80px_-36px_rgba(0,0,0,0.85)] ring-1 ring-[color:var(--brand)]/20">
                         <div
-                          className="pointer-events-none absolute -inset-8 bg-[radial-gradient(ellipse_at_center,rgba(140,82,255,0.22),transparent_70%)]"
+                          className="pointer-events-none absolute -inset-8 bg-[radial-gradient(ellipse_at_center,rgba(204,115,31,0.22),transparent_70%)]"
                           aria-hidden="true"
                         />
                         {shouldLoad ? (
@@ -478,7 +477,7 @@ export function CompanyGallerySlider({ items, labels }: CompanyGallerySliderProp
                       className={[
                         "group/thumb relative h-12 w-16 shrink-0 cursor-pointer overflow-hidden rounded-lg border transition duration-300 md:h-16 md:w-24",
                         isActive
-                          ? "border-[color:var(--brand-light)] shadow-[0_0_24px_rgba(140,82,255,0.35)] ring-2 ring-[color:var(--brand-light)]/50"
+                          ? "border-[color:var(--brand-light)] shadow-[0_0_24px_rgba(204,115,31,0.35)] ring-2 ring-[color:var(--brand-light)]/50"
                           : "border-white/15 opacity-70 hover:border-white/35 hover:opacity-100",
                       ].join(" ")}
                     >
@@ -513,12 +512,6 @@ export function CompanyGallerySlider({ items, labels }: CompanyGallerySliderProp
             </div>
           ) : null}
         </div>
-        <WinterOrnament
-          name="silver-ornament-pine"
-          motion="float"
-          placement="home-gallery-silver"
-          sizes="330px"
-        />
       </div>
     </div>
   );

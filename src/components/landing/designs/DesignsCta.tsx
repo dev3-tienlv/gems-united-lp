@@ -11,7 +11,7 @@ export function DesignsCta({ locale }: { locale: Locale }) {
         href={ALMA_GEMS_BESTSELLERS_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center justify-center gap-2 rounded-full bg-[color:var(--brand)] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_14px_30px_rgba(111,66,201,0.35)] transition hover:bg-[color:var(--brand-strong)]"
+        className="inline-flex items-center justify-center gap-2 rounded-full bg-[color:var(--brand)] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_14px_30px_rgba(149,42,24,0.35)] transition hover:bg-[color:var(--brand-strong)]"
       >
         {text.designs.ctaSecondary}
         <ExternalArrowIcon />

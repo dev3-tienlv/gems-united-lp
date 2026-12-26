@@ -148,22 +148,22 @@ export function Header({ locale, initialSolid = false }: HeaderProps) {
             : "border-b border-transparent bg-transparent",
       ].join(" ")}
     >
-      <div className="mx-auto flex h-24 w-full max-w-7xl items-center justify-between px-5 md:h-28 md:px-8">
+      <div className="mx-auto flex h-20 w-full max-w-7xl items-center justify-between px-5 md:h-24 md:px-8">
         <Link href="/" className="flex items-center gap-2" aria-label={`${text.nav.home} — GEMS United`}>
           <Image
-            src="/xmas/christmas-logo-compact-v2.webp"
+            src="/tet/logo.webp"
             alt="GEMS United"
-            width={1122}
-            height={496}
+            width={520}
+            height={197}
             loading="eager"
-            sizes="(max-width: 767px) 144px, (max-width: 1023px) 120px, 165px"
-            className="h-auto w-36 md:w-[120px] lg:w-[165px]"
+            sizes="(max-width: 767px) 144px, (max-width: 1023px) 120px, 150px"
+            className="tet-logo h-auto w-36 md:w-[120px] lg:w-[150px]"
           />
         </Link>
 
         <nav
           className="hidden items-center md:flex"
-          style={{ columnGap: "2.25rem" }}
+          style={{ columnGap: "clamp(1rem, 2.5vw, 2.25rem)" }}
           aria-label={text.navAriaLabel}
         >
           {navItems.map((item) => {

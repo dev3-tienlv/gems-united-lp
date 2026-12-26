@@ -1,6 +1,5 @@
 import { MissionVisual } from "@/components/landing/MissionVisual";
 import { Reveal } from "@/components/motion/Reveal";
-import { WinterOrnament } from "@/components/xmas/WinterPageDecor";
 import { getMessages } from "@/i18n/messages";
 import type { Locale } from "@/i18n/types";
 
@@ -17,7 +16,7 @@ export function Offers({ locale }: OffersProps) {
           <MissionVisual locale={locale} />
         </Reveal>
 
-        <Reveal delay={0.08} className="relative pb-14 md:pb-20">
+        <Reveal delay={0.08} className="relative">
           <div className="relative z-10">
             <p className="text-[12px] font-bold uppercase tracking-[0.22em] text-[color:var(--brand)]">
               {text.offers.eyebrow}
@@ -29,12 +28,6 @@ export function Offers({ locale }: OffersProps) {
               {text.offers.description}
             </p>
           </div>
-          <WinterOrnament
-            name="purple-gift-boxes"
-            motion="float"
-            placement="home-offers-gifts"
-            sizes="(max-width: 767px) 175px, 310px"
-          />
         </Reveal>
       </div>
     </section>

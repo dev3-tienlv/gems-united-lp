@@ -14,7 +14,6 @@ import { MetricsBand } from "@/components/landing/MetricsBand";
 import { SectionTitle } from "@/components/landing/SectionTitle";
 import { ValueCard } from "@/components/landing/cards";
 import { Reveal } from "@/components/motion/Reveal";
-import { WinterPageShell } from "@/components/xmas/WinterPageDecor";
 import { getLocale } from "@/i18n/locale";
 import { getMessages } from "@/i18n/messages";
 
@@ -29,7 +28,7 @@ export const metadata: Metadata = {
     title: "About GEMS United",
     description:
       "A Da Nang-born B2B POD team with global ambition: trust signals, operating pipeline, culture, and partnership opportunities.",
-    images: ["/mission-3d.png"],
+    images: ["/tet/gifts.webp"],
   },
 };
 
@@ -37,7 +36,7 @@ export default async function AboutUsPage() {
   const locale = await getLocale();
   const text = getMessages(locale);
   return (
-    <WinterPageShell className="winter-page--footer-flush winter-page--transparent-sections">
+    <div className="tet-page tet-about">
       <Header locale={locale} />
       <main id="main-content">
         <AboutHero locale={locale} />
@@ -69,6 +68,6 @@ export default async function AboutUsPage() {
         <DualCta locale={locale} />
       </main>
       <Footer locale={locale} showTopBanner={false} />
-    </WinterPageShell>
+    </div>
   );
 }

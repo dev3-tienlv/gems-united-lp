@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Reveal } from "@/components/motion/Reveal";
 import { CompanyGallerySlider } from "@/components/landing/CompanyGallerySlider";
 import { SectionTitle } from "@/components/landing/SectionTitle";
-import { WinterOrnament } from "@/components/xmas/WinterPageDecor";
 import { getMessages } from "@/i18n/messages";
 import type { Locale } from "@/i18n/types";
 import type { CompanyImageItem } from "@/types/landing";
@@ -19,17 +18,12 @@ export function CompanyGallery({ items, locale }: CompanyGalleryProps) {
 
   return (
     <section id="gallery" className="relative overflow-hidden bg-[color:var(--surface)] py-5 md:py-10">
-      <WinterOrnament
-        name="fairy-lights-pine"
-        placement="home-gallery-lights"
-        sizes="330px"
-      />
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_100%_0%,rgba(140,82,255,0.08),transparent_60%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_100%_0%,rgba(204,115,31,0.08),transparent_60%)]"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute inset-0 opacity-40 [background-image:linear-gradient(rgba(111,66,201,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(111,66,201,0.04)_1px,transparent_1px)] [background-size:28px_28px]"
+        className="pointer-events-none absolute inset-0 opacity-40 [background-image:linear-gradient(rgba(149,42,24,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(149,42,24,0.04)_1px,transparent_1px)] [background-size:28px_28px]"
         aria-hidden="true"
       />
 
@@ -46,12 +40,6 @@ export function CompanyGallery({ items, locale }: CompanyGalleryProps) {
         <div className="relative mt-10 md:mt-12">
           {hasItems ? (
             <>
-              <WinterOrnament
-                name="snow-corner-red-bow"
-                motion="still"
-                placement="home-gallery-snow"
-                sizes="(max-width: 767px) 270px, 520px"
-              />
               <Reveal delay={0.08} className="relative z-10">
                 <CompanyGallerySlider
                   items={publishedItems}

@@ -3,7 +3,7 @@ import { Interactive3DVisual } from "@/components/effects/Interactive3DVisual";
 export function HeroInteractiveVisual() {
   return (
     <Interactive3DVisual
-      src="/logo-3d.png"
+      src="/tet/mark.png"
       alt="GEMS United 3D logo"
       width={460}
       height={460}
