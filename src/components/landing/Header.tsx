@@ -151,13 +151,13 @@ export function Header({ locale, initialSolid = false }: HeaderProps) {
       <div className="mx-auto flex h-20 w-full max-w-7xl items-center justify-between px-5 md:h-24 md:px-8">
         <Link href="/" className="flex items-center gap-2" aria-label={`${text.nav.home} — GEMS United`}>
           <Image
-            src="/tet/logo.webp"
+            src="/new-year/logo.webp"
             alt="GEMS United"
             width={520}
-            height={197}
+            height={187}
             loading="eager"
             sizes="(max-width: 767px) 144px, (max-width: 1023px) 120px, 150px"
-            className="tet-logo h-auto w-36 md:w-[120px] lg:w-[150px]"
+            className="ny-logo h-auto w-36 md:w-[120px] lg:w-[150px]"
           />
         </Link>
 

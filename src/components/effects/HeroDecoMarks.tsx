@@ -5,7 +5,7 @@ interface DecoMarkProps {
 }
 
 /** Hex strokes — SVG attributes do not reliably resolve CSS variables. */
-const DEFAULT_PURPLE = "#c92d1b";
+const DEFAULT_PURPLE = "#7047ef";
 const DEFAULT_LIME = "#efaa35";
 
 /** Radiating line burst (48×48 viewBox). */

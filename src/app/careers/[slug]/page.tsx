@@ -214,7 +214,7 @@ export default async function CareerDetailPage({ params }: CareerDetailPageProps
   });
 
   return (
-    <div className="tet-page">
+    <div className="ny-page">
       <Header locale={locale} />
       <main id="main-content">
         <JsonLd data={jobPostingJsonLd(career, locale)} />
@@ -258,7 +258,7 @@ export default async function CareerDetailPage({ params }: CareerDetailPageProps
                   href={applyHref}
                   target={applyHref.startsWith("http") ? "_blank" : undefined}
                   rel={applyHref.startsWith("http") ? "noopener noreferrer" : undefined}
-                  className="inline-flex items-center gap-2 rounded-full bg-[color:var(--accent)] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_14px_30px_rgba(180,41,24,0.35)] transition hover:bg-[color:var(--accent-strong)]"
+                  className="inline-flex items-center gap-2 rounded-full bg-[color:var(--accent)] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_14px_30px_rgba(86,61,199,0.35)] transition hover:bg-[color:var(--accent-strong)]"
                 >
                   {text.common.applyNow}
                   <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
@@ -344,7 +344,7 @@ export default async function CareerDetailPage({ params }: CareerDetailPageProps
                               key={`${section.title}-${lineIndex}`}
                               className="flex gap-3.5"
                             >
-                              <span className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-[color:var(--brand)] shadow-[0_0_0_4px_rgba(149,42,24,0.12)]" />
+                              <span className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-[color:var(--brand)] shadow-[0_0_0_4px_rgba(65,50,155,0.12)]" />
                               <div className="min-w-0">
                                 <p className="text-[color:var(--ink-2)]">{item.text}</p>
                                 {item.children.length > 0 ? (
@@ -369,7 +369,7 @@ export default async function CareerDetailPage({ params }: CareerDetailPageProps
                 <ul className="mt-8 space-y-3.5 rounded-3xl border border-[color:var(--line)] bg-[color:var(--surface)] p-5 text-base leading-7 text-[color:var(--muted)] shadow-[0_10px_30px_rgba(25,12,52,0.04)] md:p-6 md:text-[17px]">
                   {summaryItems.map((item, lineIndex) => (
                     <li key={`summary-${lineIndex}`} className="flex gap-3.5 pl-3 md:pl-4">
-                      <span className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-[color:var(--brand)] shadow-[0_0_0_4px_rgba(149,42,24,0.12)]" />
+                      <span className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-[color:var(--brand)] shadow-[0_0_0_4px_rgba(65,50,155,0.12)]" />
                       <div className="min-w-0">
                         <p className="text-[color:var(--ink-2)]">{item.text}</p>
                         {item.children.length > 0 ? (
@@ -402,7 +402,7 @@ export default async function CareerDetailPage({ params }: CareerDetailPageProps
                       <span>{text.common.workLocation}</span>
                     </h3>
                     <div className="mt-4 flex gap-3.5 pl-3 text-base leading-7 text-[color:var(--muted)] md:pl-4 md:text-[17px]">
-                      <span className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-[color:var(--brand)] shadow-[0_0_0_4px_rgba(149,42,24,0.12)]" />
+                      <span className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-[color:var(--brand)] shadow-[0_0_0_4px_rgba(65,50,155,0.12)]" />
                       <p className="text-[color:var(--ink-2)]">{fields.location}</p>
                     </div>
                   </section>
@@ -417,7 +417,7 @@ export default async function CareerDetailPage({ params }: CareerDetailPageProps
                       <ul className="mt-4 space-y-3.5 pl-3 text-base leading-7 text-[color:var(--muted)] md:pl-4 md:text-[17px]">
                         {workScheduleItems.map((item, lineIndex) => (
                           <li key={`work-${lineIndex}`} className="flex gap-3.5">
-                            <span className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-[color:var(--brand)] shadow-[0_0_0_4px_rgba(149,42,24,0.12)]" />
+                            <span className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-[color:var(--brand)] shadow-[0_0_0_4px_rgba(65,50,155,0.12)]" />
                             <div className="min-w-0">
                               <p className="text-[color:var(--ink-2)]">{item.text}</p>
                               {item.children.length > 0 ? (

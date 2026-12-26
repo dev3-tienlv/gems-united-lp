@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SpringScene } from "./SpringScene";
+import { NewYearScene } from "./NewYearScene";
 import { Magnetic } from "@/components/effects/Magnetic";
 import { getMessages } from "@/i18n/messages";
 import type { Locale } from "@/i18n/types";
@@ -11,10 +11,10 @@ interface HeroProps {
 export function Hero({ locale }: HeroProps) {
   const text = getMessages(locale);
   return (
-    <section id="home" className="tet-hero">
-      <SpringScene />
+    <section id="home" className="ny-hero">
+      <NewYearScene />
       <div className="relative mx-auto w-full max-w-7xl px-5 md:px-8">
-        <div className="tet-copy">
+        <div className="ny-copy">
           <p className="hero-badge">{text.hero.badge}</p>
           <h1 className="mt-5 text-balance">
             {text.hero.title}
@@ -27,7 +27,7 @@ export function Hero({ locale }: HeroProps) {
             <Magnetic>
               <Link
                 href="/#contact"
-                className="group inline-flex items-center gap-2 rounded-full bg-[color:var(--accent)] px-5 lg:px-7 py-3.5 text-sm font-semibold text-white shadow-[0_14px_30px_rgba(180,41,24,0.35)] transition hover:bg-[color:var(--accent-strong)]"
+                className="group inline-flex items-center gap-2 rounded-full bg-[color:var(--accent)] px-5 lg:px-7 py-3.5 text-sm font-semibold text-white shadow-[0_14px_30px_rgba(86,61,199,0.35)] transition hover:bg-[color:var(--accent-strong)]"
               >
                 {text.hero.ctaPrimary}
                 <svg

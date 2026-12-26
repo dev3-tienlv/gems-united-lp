@@ -19,11 +19,11 @@ export function CompanyGallery({ items, locale }: CompanyGalleryProps) {
   return (
     <section id="gallery" className="relative overflow-hidden bg-[color:var(--surface)] py-5 md:py-10">
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_100%_0%,rgba(204,115,31,0.08),transparent_60%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_100%_0%,rgba(122,97,238,0.08),transparent_60%)]"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute inset-0 opacity-40 [background-image:linear-gradient(rgba(149,42,24,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(149,42,24,0.04)_1px,transparent_1px)] [background-size:28px_28px]"
+        className="pointer-events-none absolute inset-0 opacity-40 [background-image:linear-gradient(rgba(65,50,155,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(65,50,155,0.04)_1px,transparent_1px)] [background-size:28px_28px]"
         aria-hidden="true"
       />
 

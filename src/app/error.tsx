@@ -14,7 +14,7 @@ export default function ErrorPage({ error, reset }: ErrorPageProps) {
   }, [error]);
 
   return (
-    <div className="tet-status flex min-h-screen items-center justify-center bg-[color:var(--bg)] px-5">
+    <div className="ny-status flex min-h-screen items-center justify-center bg-[color:var(--bg)] px-5">
       <div className="max-w-md text-center">
         <p className="text-xs font-bold uppercase tracking-[0.22em] text-[color:var(--brand)]">
           Error

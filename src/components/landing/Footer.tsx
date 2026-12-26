@@ -58,7 +58,7 @@ export function Footer({ locale, showTopBanner = true }: FooterProps) {
       <div className="relative z-10 mx-auto grid w-full max-w-7xl gap-10 px-5 py-12 md:grid-cols-3 md:gap-12 md:px-8">
         <div className="md:pr-8">
           <Image
-            src="/tet/mark.png"
+            src="/favicon-gems.png"
             alt="GEMS United"
             width={64}
             height={64}

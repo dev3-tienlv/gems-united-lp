@@ -18,7 +18,7 @@ export function MissionVisual({ locale }: MissionVisualProps) {
 
   return (
     <div className="relative mx-auto w-full max-w-xl md:max-w-none">
-      <div className="relative rounded-[28px] border border-[color:var(--brand)]/15 bg-[color:var(--soft)]/80 p-2.5 shadow-[0_24px_52px_rgba(149,42,24,0.1)] ring-1 ring-[color:var(--line)] backdrop-blur-md sm:p-3 md:p-3.5">
+      <div className="relative rounded-[28px] border border-[color:var(--brand)]/15 bg-[color:var(--soft)]/80 p-2.5 shadow-[0_24px_52px_rgba(65,50,155,0.1)] ring-1 ring-[color:var(--line)] backdrop-blur-md sm:p-3 md:p-3.5">
         <div className="depth-grid grid grid-cols-2 gap-2 sm:gap-3 md:gap-3.5">
           {tiles.map((tile, index) => {
             const letter = getTileLetter(index);
@@ -41,7 +41,7 @@ export function MissionVisual({ locale }: MissionVisualProps) {
                   </span>
                   <div className="relative flex flex-1 flex-col">
                     <span
-                      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl font-display text-lg font-extrabold text-white shadow-[0_10px_24px_rgba(149,42,24,0.22)] sm:h-11 sm:w-11 sm:rounded-2xl sm:text-xl md:h-12 md:w-12 md:text-2xl"
+                      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl font-display text-lg font-extrabold text-white shadow-[0_10px_24px_rgba(65,50,155,0.22)] sm:h-11 sm:w-11 sm:rounded-2xl sm:text-xl md:h-12 md:w-12 md:text-2xl"
                       style={{
                         background: `linear-gradient(135deg, ${accent.from}, ${accent.to})`,
                       }}

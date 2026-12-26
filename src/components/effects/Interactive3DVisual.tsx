@@ -76,7 +76,7 @@ export function Interactive3DVisual({
         visualRef.current.style.transform = `translate3d(${state.shiftX.toFixed(2)}px, ${state.shiftY.toFixed(2)}px, 0) rotateX(${state.rotateX.toFixed(2)}deg) rotateY(${state.rotateY.toFixed(2)}deg) scale(${state.scale.toFixed(3)})`;
       }
       if (glowRef.current) {
-        glowRef.current.style.background = `radial-gradient(circle at ${state.glowX.toFixed(2)}% ${state.glowY.toFixed(2)}%, rgba(180,41,24,0.34), rgba(149,42,24,0.16) 45%, transparent 70%)`;
+        glowRef.current.style.background = `radial-gradient(circle at ${state.glowX.toFixed(2)}% ${state.glowY.toFixed(2)}%, rgba(86,61,199,0.34), rgba(65,50,155,0.16) 45%, transparent 70%)`;
       }
     };
 

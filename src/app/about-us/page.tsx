@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     title: "About GEMS United",
     description:
       "A Da Nang-born B2B POD team with global ambition: trust signals, operating pipeline, culture, and partnership opportunities.",
-    images: ["/tet/gifts.webp"],
+    images: ["/mission-3d.png"],
   },
 };
 
@@ -36,7 +36,7 @@ export default async function AboutUsPage() {
   const locale = await getLocale();
   const text = getMessages(locale);
   return (
-    <div className="tet-page tet-about">
+    <div className="ny-page ny-about">
       <Header locale={locale} />
       <main id="main-content">
         <AboutHero locale={locale} />

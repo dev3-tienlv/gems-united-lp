@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 export default async function ContactPage() {
   const locale = await getLocale();
   return (
-    <div className="tet-page">
+    <div className="ny-page">
       <Header locale={locale} />
       <main id="main-content">
         <ContactSection

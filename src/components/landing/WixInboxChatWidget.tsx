@@ -185,7 +185,7 @@ export function WixInboxChatWidget() {
             aria-label="Open chat"
           >
             <Image
-              src="/tet/mark.png"
+              src="/favicon-gems.png"
               alt="GEMS United logo"
               width={42}
               height={42}

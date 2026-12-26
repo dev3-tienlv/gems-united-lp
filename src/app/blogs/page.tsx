@@ -23,7 +23,7 @@ export default async function BlogsPage() {
   const text = getMessages(locale);
 
   return (
-    <div className="tet-page">
+    <div className="ny-page">
       <Header locale={locale} />
       <main id="main-content">
         <section className="pb-20 pt-10 md:pb-40 md:pt-28">

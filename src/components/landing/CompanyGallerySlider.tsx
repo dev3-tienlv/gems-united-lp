@@ -109,14 +109,6 @@ export function CompanyGallerySlider({ items, labels }: CompanyGallerySliderProp
   const showAutoplayProgress =
     slideCount > 1 && isInView && !isPaused && !isInteracting && !prefersReducedMotion;
 
-  function tiltPhoto(event: React.PointerEvent<HTMLDivElement>) {
-    if (prefersReducedMotion || event.pointerType !== "mouse") return;
-    const stage = event.currentTarget;
-    const bounds = stage.getBoundingClientRect();
-    stage.style.setProperty("--turn", `${(event.clientX - bounds.left) / bounds.width - 0.5}`);
-    stage.style.setProperty("--lift", `${(event.clientY - bounds.top) / bounds.height - 0.5}`);
-  }
-
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     const sync = () => setPrefersReducedMotion(media.matches);
@@ -213,20 +205,15 @@ export function CompanyGallerySlider({ items, labels }: CompanyGallerySliderProp
     >
       <div className="gallery-frame relative rounded-[35px]">
         <div
-          className="gallery-stage relative overflow-hidden rounded-[35px] bg-[#431512]"
+          className="gallery-stage relative overflow-hidden rounded-[35px] bg-[#101430]"
           onTouchStart={onTouchStart}
           onTouchEnd={onTouchEnd}
-          onPointerMove={tiltPhoto}
-          onPointerLeave={({ currentTarget }) => {
-            currentTarget.style.removeProperty("--turn");
-            currentTarget.style.removeProperty("--lift");
-          }}
         >
           <div
             className="pointer-events-none absolute inset-0"
             aria-hidden="true"
           >
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_0%,rgba(204,115,31,0.28),transparent_68%)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_0%,rgba(122,97,238,0.28),transparent_68%)]" />
             <div className="absolute inset-0 opacity-[0.035] [background-image:radial-gradient(rgba(255,255,255,0.95)_0.5px,transparent_0.5px)] [background-size:4px_4px]" />
           </div>
           <div
@@ -236,7 +223,7 @@ export function CompanyGallerySlider({ items, labels }: CompanyGallerySliderProp
 
           <div className="relative z-10 flex items-center justify-between gap-4 px-4 pt-4 md:px-7 md:pt-5">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.06] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.22em] text-white/88 backdrop-blur-sm">
-              <span className="h-1.5 w-1.5 rounded-full bg-[color:var(--accent)] shadow-[0_0_10px_rgba(180,41,24,0.85)]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[color:var(--accent)] shadow-[0_0_10px_rgba(86,61,199,0.85)]" />
               {text.badge}
             </div>
             <div className="flex items-center gap-3">
@@ -359,7 +346,7 @@ export function CompanyGallerySlider({ items, labels }: CompanyGallerySliderProp
                       className={[
                         "group/thumb relative h-11 w-[clamp(44px,12vw,64px)] shrink-0 cursor-pointer overflow-hidden rounded-lg border transition duration-300 md:h-16 md:w-24",
                         isActive
-                          ? "border-[color:var(--brand-light)] shadow-[0_0_24px_rgba(204,115,31,0.35)] ring-2 ring-[color:var(--brand-light)]/50"
+                          ? "border-[color:var(--brand-light)] shadow-[0_0_24px_rgba(122,97,238,0.35)] ring-2 ring-[color:var(--brand-light)]/50"
                           : "border-white/15 opacity-70 hover:border-white/35 hover:opacity-100",
                       ].join(" ")}
                     >

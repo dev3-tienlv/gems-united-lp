@@ -26,7 +26,7 @@ export default async function Home() {
   const text = getMessages(locale);
 
   return (
-    <div className="tet-home">
+    <div className="ny-home">
       <Header locale={locale} />
       <main id="main-content">
         <Hero locale={locale} />

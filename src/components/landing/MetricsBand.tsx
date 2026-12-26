@@ -19,7 +19,7 @@ export function MetricsBand({ metrics, accent = "brand" }: MetricsBandProps) {
   return (
     <section className="relative overflow-hidden py-5 md:py-10">
       <div className="relative mx-auto w-full max-w-7xl px-5 md:px-8">
-        <div className="grid grid-cols-2 overflow-hidden rounded-3xl border border-[color:var(--brand)]/18 bg-[color:var(--surface)] shadow-[0_24px_60px_rgba(149,42,24,0.16)] backdrop-blur-sm md:grid-cols-4">
+        <div className="grid grid-cols-2 overflow-hidden rounded-3xl border border-[color:var(--brand)]/18 bg-[color:var(--surface)] shadow-[0_24px_60px_rgba(65,50,155,0.16)] backdrop-blur-sm md:grid-cols-4">
           {metrics.map((metric, index) => (
             <Reveal key={`${metric.value}-${index}`} delay={index * 0.04}>
               <article className="flex h-full min-h-[150px] flex-col justify-center border-[color:var(--line)] p-6 text-center md:min-h-[180px] md:p-7 [&:not(:nth-child(2n))]:border-r md:[&:not(:last-child)]:border-r md:[&:nth-child(-n+2)]:border-b-0 [&:nth-child(-n+2)]:border-b">

@@ -1,6 +1,6 @@
 /* The projected side panels share the active photo's frame and move into it. */
 .gallery-frame {
-  box-shadow: 0 24px 50px -24px #5b210b66;
+  box-shadow: 0 24px 50px -24px #11183766;
 }
 
 .gallery-deck {
@@ -20,8 +20,8 @@
   overflow: hidden;
   border: 1px solid #f4cb8580;
   border-radius: clamp(12px, 1.4vw, 22px);
-  background: #29110d;
-  box-shadow: 0 20px 45px -15px #190600b3;
+  background: #10162e;
+  box-shadow: 0 20px 45px -15px #090c29b3;
   opacity: 0;
   pointer-events: none;
 }
@@ -94,33 +94,28 @@
     animation: rise-in 400ms ease-out;
   }
 
-  .tet-page > header::before {
-    transform-origin: top right;
-    animation: branch-settle 1.6s ease-out;
-  }
-
-  .tet-copy > *, .tet-page main > section:first-of-type h1 {
+  .ny-copy > *, .ny-page main > section:first-of-type h1 {
     animation: rise-in 680ms cubic-bezier(.2,.78,.22,1) backwards;
   }
 
-  .tet-copy > h1 { animation-delay: 70ms; }
-  .tet-copy > h1 + p { animation-delay: 145ms; }
-  .tet-copy > div { animation-delay: 215ms; }
+  .ny-copy > h1 { animation-delay: 70ms; }
+  .ny-copy > h1 + p { animation-delay: 145ms; }
+  .ny-copy > div { animation-delay: 215ms; }
 
-  .tet-copy a, .tet-page main a.rounded-full, .gallery-track button.rounded-full {
+  .ny-copy a, .ny-page main a.rounded-full, .gallery-track button.rounded-full {
     transition: translate 350ms ease, scale 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
   }
 
-  .tet-copy a:active, .tet-page main a.rounded-full:active, .gallery-track button.rounded-full:active {
+  .ny-copy a:active, .ny-page main a.rounded-full:active, .gallery-track button.rounded-full:active {
     scale: .96;
   }
 
-  .tet-copy a[href="/#contact"] {
+  .ny-copy a[href="/#contact"] {
     position: relative;
     overflow: hidden;
   }
 
-  .tet-copy a[href="/#contact"]::before {
+  .ny-copy a[href="/#contact"]::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -129,7 +124,7 @@
     animation: glint 950ms 850ms ease-in-out;
   }
 
-  .tet-copy a[href="/#contact"]:is(:hover, :focus-visible)::before {
+  .ny-copy a[href="/#contact"]:is(:hover, :focus-visible)::before {
     animation: glint 780ms ease-out reverse;
   }
 
@@ -159,37 +154,37 @@
 }
 
 /* A short gust on arrival, confined to the illustration. */
-.spring-breeze {
+.ny-breeze {
   position: absolute;
   inset: 0 0 0 40%;
   pointer-events: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .spring-breeze i {
+  .ny-breeze i {
     position: absolute;
     top: 3%;
     left: 42%;
     width: clamp(8px, 1vw, 17px);
     aspect-ratio: 1.45;
-    border-radius: 90% 15% 80% 25%;
+    border-radius: 1px;
     background: linear-gradient(150deg, #fff7b4, #ffbd19 55%, #d66311);
     box-shadow: inset 1px 1px #fff3b1, 1px 2px 4px #81340a30;
     opacity: 0;
-    animation: petal-drift 3.8s ease-in-out both;
+    animation: confetti-drift 3.8s ease-in-out both;
   }
 
-  .spring-breeze i:nth-child(even) {
-    background: linear-gradient(140deg, #fff2de, #fd9381 56%, #ca3224);
+  .ny-breeze i:nth-child(even) {
+    background: linear-gradient(140deg, #fff2de, #aa92ff 56%, #6249cb);
     width: clamp(10px, 1.35vw, 22px);
   }
 
-  .spring-breeze i:nth-child(2) { left: 87%; animation-delay: .2s; }
-  .spring-breeze i:nth-child(3) { left: 55%; animation-delay: .7s; }
-  .spring-breeze i:nth-child(4) { left: 37%; animation-delay: .9s; }
-  .spring-breeze i:nth-child(5) { left: 95%; animation-delay: 1s; }
-  .spring-breeze i:nth-child(6) { left: 68%; animation-duration: 4.8s; }
-  .spring-breeze i:nth-child(7) { left: 75%; animation-delay: .45s; }
+  .ny-breeze i:nth-child(2) { left: 87%; animation-delay: .2s; }
+  .ny-breeze i:nth-child(3) { left: 55%; animation-delay: .7s; }
+  .ny-breeze i:nth-child(4) { left: 37%; animation-delay: .9s; }
+  .ny-breeze i:nth-child(5) { left: 95%; animation-delay: 1s; }
+  .ny-breeze i:nth-child(6) { left: 68%; animation-duration: 4.8s; }
+  .ny-breeze i:nth-child(7) { left: 75%; animation-delay: .45s; }
 
   .magnetic > a { transition-property: translate, scale, background-color, color, box-shadow; transition-duration: 250ms; }
   .magnetic:hover > a { translate: var(--pull-x, 0) var(--pull-y, 0); }
@@ -222,7 +217,7 @@
   to { offset-distance: 100%; }
 }
 
-@keyframes petal-drift {
+@keyframes confetti-drift {
   0% { opacity: 0; transform: translate(0, -3vw); }
   14% { opacity: .95; }
   35% { transform: translate(-13vw, 10vw) rotate(130deg) rotateX(62deg); }
@@ -255,137 +250,29 @@
   from { transform: scaleX(0); }
 }
 
-@keyframes branch-settle {
-  0% { transform: rotate(6deg) translateY(-8%); opacity: 0; }
-  38% { transform: rotate(-1.6deg); opacity: 1; }
-  68% { transform: rotate(.7deg); }
-}
-
-/* Illustration coordinates use the original 2:1 landscape as the stage. */
-.spring-scene {
+.ny-scene {
   position: absolute;
   inset: 0 0 0 auto;
-  width: min(86%, 1440px);
+  width: 100%;
   container-type: size;
   pointer-events: none;
   overflow: clip;
-  mask-image: linear-gradient(to right, transparent 5%, #0003 32%, black 42%);
-  --pan: 0;
-  --pitch: 0;
-  --travel: 0;
 }
 
-.spring-landscape {
+.ny-emblem {
   position: absolute;
-  left: 63%;
-  top: 38%;
-  translate: -63% -38%;
-  width: max(106%, 212cqh);
-  aspect-ratio: 2;
-  background: url("/tet/valley.webp") center / cover no-repeat;
-  transform-origin: 63% 38%;
-}
-
-.sun-engraving {
-  position: absolute;
-  left: 48%;
-  top: 8%;
-  width: 30%;
-  height: 57%;
-  color: #ffda8899;
-  stroke-width: 0.65;
-}
-
-.spring-goat {
-  position: absolute;
-  top: 46%;
-  left: 65%;
-  width: min(44%, 95cqh);
-  aspect-ratio: 4 / 3;
+  z-index: 1;
+  pointer-events: auto;
+  top: 50%;
+  left: 73%;
+  width: min(32%, 65cqh, 460px);
   translate: -50% -50%;
-  background: url("/tet/goat.webp") center / contain no-repeat;
-  filter: drop-shadow(0 12px 9px #63240640);
 }
-
-.spring-cloud {
-  position: absolute;
-  aspect-ratio: 660 / 125;
-  background: url("/tet/cloud.webp") center / contain no-repeat;
-}
-
-.spring-cloud.distant { width: 24%; top: 48%; right: -5%; }
-.spring-cloud.near { width: 32%; left: 32%; bottom: 8%; }
 
 @media (max-width: 1023px) {
-  .spring-scene {
-    inset: auto 0 0 auto;
-    width: calc(2 * var(--scene-height));
+  .ny-scene {
+    inset: auto 0 0;
     height: var(--scene-height);
-    mask-image: linear-gradient(transparent, black 14%);
   }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .spring-landscape, .spring-cloud, .spring-goat {
-    transition: transform 190ms cubic-bezier(.2,.72,.25,1);
-  }
-
-  .spring-landscape {
-    transform: translate3d(calc(var(--pan) * -4%), calc(var(--pitch) * -4% + var(--travel) * 16%), 0)
-      scale(calc(1 + var(--travel) * .22));
-  }
-
-  .sun-engraving {
-    transform-origin: center;
-    transition: transform 420ms ease-out;
-    transform: rotate(calc(var(--travel) * -55deg + var(--pan) * 12deg));
-  }
-
-  .spring-goat {
-    transform: perspective(1100px)
-      translate3d(calc(var(--pan) * 14% - var(--travel) * 8%), calc(var(--pitch) * 13% + var(--travel) * 54%), 0)
-      rotateY(calc(var(--pan) * 12deg)) rotate(calc(var(--travel) * -5deg))
-      scale(calc(1 + var(--travel) * .29));
-    animation: spring-leap 1.45s cubic-bezier(.2,.8,.2,1) backwards;
-  }
-
-  .spring-cloud.distant {
-    transform: translate3d(calc(var(--pan) * -22% - var(--travel) * 108%), calc(var(--pitch) * -48% + var(--travel) * 95%), 0);
-  }
-
-  .spring-cloud.near {
-    transform: translate3d(calc(var(--pan) * 36% + var(--travel) * 92%), calc(var(--pitch) * 62% - var(--travel) * 185%), 0);
-    animation: cloud-arrival 1.65s ease-out backwards;
-  }
-}
-
-@keyframes spring-leap {
-  from { opacity: 0; translate: -25% -20%; rotate: 9deg; scale: .72; }
-  55% { opacity: 1; translate: -52% -53%; rotate: -2deg; scale: 1.02; }
-}
-
-@keyframes cloud-arrival {
-  from { opacity: 0; translate: -38% 35%; }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .gallery-photo[data-offset="0"] {
-    transform: perspective(1200px) rotateY(calc(var(--turn, 0) * 9deg)) rotateX(calc(var(--lift, 0) * -7deg));
-  }
-
-  @supports (animation-timeline: view()) {
-    .gallery-frame {
-      animation: open-album linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 38%;
-      transform-origin: center top;
-    }
-
-    .gallery-frame:focus-within { animation: none; }
-  }
-}
-
-@keyframes open-album {
-  from { transform: perspective(1400px) rotateX(-18deg) scale(.84); }
-  to { transform: perspective(1400px) rotateX(0deg) scale(1); }
+  .ny-emblem { left: 50%; width: min(54%, 76cqh); top: 46%; }
 }

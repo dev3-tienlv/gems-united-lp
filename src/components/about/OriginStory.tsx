@@ -25,7 +25,7 @@ export function OriginStory({ locale }: OriginStoryProps) {
         <Reveal delay={0.08}>
           <article className="relative flex justify-center p-4 md:p-6">
             <Interactive3DVisual
-              src="/tet/journey.webp"
+              src="/journey-3d-v2.png"
               alt={text.imageAlt}
               width={520}
               height={520}

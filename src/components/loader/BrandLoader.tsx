@@ -15,7 +15,7 @@ export function BrandLoader({
       <div className="loader-stage">
         <div className="loader-logo">
           <Image
-            src="/tet/mark.png"
+            src="/favicon-gems.png"
             alt=""
             width={120}
             height={120}

@@ -146,7 +146,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
   const showContactSection = Boolean(contact.website || contact.fanpage || contact.email || contact.address);
 
   return (
-    <div className="tet-page">
+    <div className="ny-page">
       <Header locale={locale} />
       <BlogReadingProgress />
       <main id="main-content" className="pb-[calc(var(--spacing)*12)]">

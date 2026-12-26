@@ -1,0 +1,103 @@
+.ny-home main > section:where(:not(#home)) {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  scroll-margin-top: 6rem;
+}
+
+.ny-home :is(#gallery, #values, #designs, #careers, #insights, #philosophy)::before,
+.ny-home :is(#gallery, #designs, #insights)::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  top: 1.25rem;
+  left: 2%;
+  width: min(21vw, 310px);
+  aspect-ratio: 3 / 2;
+  background: url("/new-year/fireworks.webp") center / contain no-repeat;
+  filter: saturate(1.35) contrast(1.12);
+}
+
+.ny-home :is(#values, #insights, #philosophy)::before,
+.ny-home :is(#gallery, #designs)::after {
+  left: auto;
+  right: 2%;
+  scale: -1 1;
+}
+
+.ny-home :is(#gallery, #designs, #insights)::after {
+  width: min(15vw, 210px);
+  top: 3.5rem;
+}
+
+@media (max-width: 767px) {
+  .ny-home :is(#gallery, #values, #designs, #careers, #insights, #philosophy)::before,
+  .ny-home :is(#gallery, #designs, #insights)::after {
+    top: .25rem;
+    width: min(23vw, 92px);
+  }
+
+  .ny-home :is(#gallery, #designs, #insights)::after {
+    width: min(17vw, 74px);
+  }
+}
+
+.ny-home #contact {
+  padding-bottom: clamp(5rem, 8vw, 8rem);
+}
+
+.ny-home #offers {
+  padding-block: clamp(4rem, 7vw, 8rem);
+  background: linear-gradient(160deg, var(--surface), var(--soft) 70%);
+}
+
+.ny-home #philosophy {
+  background: linear-gradient(var(--surface), var(--bg) 65%, var(--soft));
+}
+
+.ny-home > footer {
+  padding-top: 2.5rem;
+}
+
+.ny-home > footer > svg {
+  top: -1.5rem;
+  height: 3rem;
+}
+
+@media (min-width: 768px) {
+  .ny-home :is(#gallery, #values, #designs, #careers, #insights) .reveal > header {
+    max-width: min(48rem, 53vw);
+  }
+}
+
+.ny-home :is(#careers, #designs, #values, #insights, #philosophy) .depth-grid {
+  --reveal-offset: 0px;
+}
+
+/* Keep hover feedback inside the card and align blog links across each row. */
+.ny-home #values .depth-grid article,
+.ny-home #insights .depth-grid .light-trace {
+  translate: none;
+}
+
+.ny-home #insights .depth-grid .reveal > a,
+.ny-home #insights .depth-grid .light-trace {
+  height: 100%;
+}
+
+.ny-home #insights .depth-grid .light-trace {
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.ny-home #insights .light-trace > div:last-child {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.ny-home #insights .light-trace > div:last-child > span:last-child {
+  margin-top: auto;
+  padding-top: 1rem;
+}
